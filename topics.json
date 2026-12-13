@@ -1,36 +1,5 @@
 [
   {
-    "id": "spacewalk-tether-break",
-    "title": "Would you survive drifting away on a spacewalk? #shorts",
-    "description": "Astronauts on spacewalks wear SAFER, a small jetpack that can fly them back if they drift off. #shorts #survival #didyouknow #space",
-    "hook": "What would happen if your tether snapped on a spacewalk?",
-    "script": "You're working on the outside of the space station. Your safety tether clip fails. You push off the wrong way and start drifting. The station shrinks behind you. Without help, you'll drift until your oxygen runs out. Here's the trick: astronauts wear a small jetpack called SAFER. You grab its hand controller, and its thrusters stop your spin and fly you back. You survive.",
-    "captions": [
-      "The tether fails.",
-      "Drifting away.",
-      "The station shrinks.",
-      "Fire the jetpack.",
-      "You survive."
-    ],
-    "image_prompts": [
-      "extreme close-up of a snapped tether clip, harsh light",
-      "tight shot of a helmet visor reflecting Earth, high contrast",
-      "close-up of a gloved hand on a jetpack controller, dramatic light",
-      "macro of a thruster puff in space, cold light",
-      "tight shot of an astronaut returning to a station, stark light"
-    ],
-    "tags": [
-      "spacewalk",
-      "astronaut",
-      "space station",
-      "tether",
-      "lifehack",
-      "survival",
-      "didyouknow",
-      "shorts"
-    ]
-  },
-  {
     "id": "hood-flies-up-at-speed",
     "title": "Would you survive your car hood flying up on the highway? #shorts",
     "description": "If your hood flies up at speed, look through the gap under the hinge or out the side window and slow down gently. #shorts #survival #didyouknow #driving",

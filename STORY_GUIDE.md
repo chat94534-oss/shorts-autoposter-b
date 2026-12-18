@@ -67,3 +67,20 @@ lightning dark heat cold.
 `python make_video.py --no-upload --plan topics.json --id <id> --words w.json` (w.json = word timings:
 `[{"w": "You", "line": 0, "s": 0.0, "e": 0.2}, ...]`). Pushing to a `claude/**` branch runs the `test-render`
 workflow, which builds one video with real TTS and keeps it as an Actions artifact for 3 days.
+
+## Writing what wins (from Dec 17 2026 research on survival Shorts)
+- Titles that win: "How To Survive X", "Would You Survive X?", "X, Y, Or Z? Pick One", and myth titles
+  "If X, Don't Y". Title case, one emoji at the end.
+- Myth openers: line 1 is "If [danger], don't [the move everyone knows]." Then the wrong move played out by
+  `buddy`, the real fix in 3-4 short lines, one hard number on the studio screen (`board`), and a question.
+- Choice plans: offer three options in line 1, then rank them worst to best, with the surprise last
+  ("#3 OVERPASS", "#2 CAR", "#1 DITCH" on the studio board). End with "So, which one did you pick?"
+- Scenario plans: the danger + the clock in line 1 ("You have 60 seconds"), buddy makes the wrong instinctive move,
+  then the right moves as a ladder (one beat per line, set or cam change each beat), then the outcome.
+- `buddy` always makes the common mistake so the viewer can feel smarter. `you` makes the right call.
+- Every plan has at least one studio shot with a number on the board (a stat, a time or a rule).
+- Series: 3 parts, all `scenario`. Parts 1-2 end on a cliffhanger line plus a "PART N+1" sticker on the last shot;
+  part 3 ends on the loop question. Start a new series whenever no series has unused parts left.
+- Saturated (skip): lost in the forest, zombie apocalypse, monster/legend match-ups, cold-weather gear, falling elevators.
+- Expressions: never expr "scared" (it is a pose). Never put a set prop on the same spot as a character unless
+  the character is inside it (a car) or it surrounds them (bees).

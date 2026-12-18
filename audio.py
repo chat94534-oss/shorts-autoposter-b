@@ -42,26 +42,55 @@ def _write_wav(path, a, stereo=False):
         w.writeframes(data.tobytes())
 
 
-async def _tts_line(text, mp3_path, tries=4):
+# Some voices (the Multilingual ones) often refuse word-boundary requests. Fallback order: our voice with word
+# timings, our voice with timings estimated from the audio, then the plain Andrew voice with word timings.
+FALLBACK_VOICE = os.environ.get("FS_FALLBACK_VOICE", "en-US-AndrewNeural")
+
+
+async def _tts_once(text, mp3_path, voice, boundary):
     import edge_tts
+    com = edge_tts.Communicate(text, voice, rate=RATE, pitch=PITCH, boundary=boundary)
+    bounds = []
+    with open(mp3_path, "wb") as f:
+        async for chunk in com.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                bounds.append((chunk["offset"] / 1e7, chunk["duration"] / 1e7, chunk["text"]))
+    if os.path.getsize(mp3_path) < 1000:
+        raise RuntimeError("empty tts result")
+    return bounds
+
+
+async def _tts_line(text, mp3_path):
+    """Returns word bounds, or None when the audio came without them (estimate from the audio)."""
+    plan = [(VOICE, "WordBoundary", 2), (VOICE, "SentenceBoundary", 2), (FALLBACK_VOICE, "WordBoundary", 3)]
     last = None
-    for k in range(tries):
-        try:
-            com = edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH, boundary="WordBoundary")
-            bounds = []
-            with open(mp3_path, "wb") as f:
-                async for chunk in com.stream():
-                    if chunk["type"] == "audio":
-                        f.write(chunk["data"])
-                    elif chunk["type"] == "WordBoundary":
-                        bounds.append((chunk["offset"] / 1e7, chunk["duration"] / 1e7, chunk["text"]))
-            if bounds and os.path.getsize(mp3_path) > 1000:
-                return bounds
-            raise RuntimeError("empty tts result")
-        except Exception as e:  # noqa: BLE001
-            last = e
-            await asyncio.sleep(3 * (k + 1))
-    raise RuntimeError(f"edge-tts failed: {last}")
+    for voice, boundary, tries in plan:
+        for k in range(tries):
+            try:
+                bounds = await _tts_once(text, mp3_path, voice, boundary)
+                if boundary == "WordBoundary" and not bounds:
+                    raise RuntimeError("no word timings")
+                return bounds if boundary == "WordBoundary" else None
+            except Exception as e:  # noqa: BLE001
+                last = e
+                await asyncio.sleep(4 * (k + 1))
+    raise RuntimeError(f"edge-tts failed: {str(last)[:160]}")
+
+
+def _estimate(toks, a):
+    """Spread the words over the voiced part of a line, weighted by length (pauses after punctuation)."""
+    nz = np.where(np.abs(a) > 0.02)[0]
+    s0 = nz[0] / SR if len(nz) else 0.0
+    s1 = nz[-1] / SR if len(nz) else len(a) / SR
+    wts = [len(re.sub(r"[^A-Za-z0-9]", "", w)) + 2 + (2 if re.search(r"[,.!?;:]$", w) else 0) for w in toks]
+    span, tot, out, acc = max(0.2, s1 - s0), sum(wts), [], 0.0
+    for w, x in zip(toks, wts):
+        d = span * x / tot
+        out.append((s0 + acc, d * 0.85, w))
+        acc += d
+    return out
 
 
 def narrate(lines, run_dir):
@@ -78,6 +107,8 @@ def narrate(lines, run_dir):
         end = min(len(a), (nz[-1] + int(0.06 * SR)) if len(nz) else len(a))
         a = a[:end]
         toks = line.split()
+        if bounds is None:
+            bounds = _estimate(toks, a)
         use_toks = len(toks) == len(bounds)
         for j, (off, dur, txt) in enumerate(bounds):
             words.append({"w": toks[j] if use_toks else txt, "line": i,

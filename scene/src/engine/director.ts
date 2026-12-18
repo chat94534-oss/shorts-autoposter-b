@@ -171,6 +171,7 @@ export class Director {
       }
       default: p = O.clone().add(v3(set.wide.p)); l = O.clone().add(v3(set.wide.l)); fov = 54; break;
     }
+    if (set.sink) p.y = Math.max(p.y, 0.9);  // never dip the lens under open water (the surface is one-sided)
     if (set.interior) {
       // stay inside the room (walls at x = +-15, back wall z = -13, front wall z = +27, ceiling y = 15)
       const lx = p.x - O.x; p.x = O.x + Math.max(-13.5, Math.min(13.5, lx));

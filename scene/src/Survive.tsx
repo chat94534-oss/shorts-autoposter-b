@@ -90,6 +90,9 @@ export const Survive: React.FC<Props> = (props) => {
   const alert = fx.has("redalert") ? 0.25 + 0.15 * Math.sin(f * 0.4) : 0;
   const endF = Math.round(props.words[props.words.length - 1].e * FPS);
   const timer = props.plan.timer ?? Math.max(1, Math.round(endF / FPS));
+  // the studio screen text, repeated as an on-screen banner so it reads at any camera angle
+  let board = "", boardAt = 0;
+  if (s.set === "studio") for (let i = si; i >= 0 && rs[i].set === "studio"; i--) if (rs[i].board) { board = rs[i].board!; boardAt = rs[i].a; break; }
   const particles = fx.has("fire") ? "embers" : fx.has("underwater") ? "bubbles" : fx.has("wind") ? "wind" : fx.has("rain") ? "rain" : fx.has("snow") || fx.has("cold") ? "snow" : null;
   return (
     <AbsoluteFill style={{ background: "#111" }}>
@@ -109,6 +112,7 @@ export const Survive: React.FC<Props> = (props) => {
       {alert > 0 && <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(255,0,0,0) 45%, rgba(255,0,0,1) 100%)", opacity: alert }} />}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
       {ready && timer > 0 && <Clock f={f} from={timer} endF={endF} />}
+      {ready && board && <Board text={board} age={f - boardAt} />}
       {ready && stickers.map((k, i) => <StickerView key={i} k={k} f={f} />)}
       {ready && <Caption words={props.words} keys={(props.plan.keys ?? []).map((k) => k.toLowerCase())} />}
       {props.audio && <Audio src={staticFile(props.audio)} />}
@@ -141,6 +145,16 @@ const StickerView: React.FC<{ k: { text: string; color?: string; at: number; dur
     <div style={{ position: "absolute", top: "26%", width: "100%", textAlign: "center", transform: `scale(${pop * out * (k.size ?? 1)})` }}>
       <span style={{ ...TEXT, fontSize: k.text.length > 6 ? 140 : 190, color: k.color ?? "#ffffff", WebkitTextStroke: "16px #000",
         textShadow: "0 12px 0 rgba(0,0,0,0.85)", background: "rgba(0,0,0,0)", textTransform: "uppercase" }}>{k.text}</span>
+    </div>
+  );
+};
+
+const Board: React.FC<{ text: string; age: number }> = ({ text, age }) => {
+  const k = Math.min(1, age / 5);
+  return (
+    <div style={{ position: "absolute", top: 360, width: "100%", display: "flex", justifyContent: "center", transform: `scale(${0.7 + 0.3 * k})`, opacity: k }}>
+      <div style={{ ...TEXT, background: "#0d0b0e", border: "10px solid #e0302a", borderRadius: 18, padding: "10px 40px", fontSize: text.length > 14 ? 84 : 110,
+        color: "#ffffff", textTransform: "uppercase", maxWidth: 940, textAlign: "center", lineHeight: 1.1, boxShadow: "0 14px 0 rgba(0,0,0,0.6)" }}>{text}</div>
     </div>
   );
 };

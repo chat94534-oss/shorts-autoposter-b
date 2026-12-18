@@ -9,3 +9,7 @@ logs/*
 !logs/history.csv
 __pycache__/
 *.pyc
+scene/node_modules
+scene/public/run/
+scene/out/
+out/

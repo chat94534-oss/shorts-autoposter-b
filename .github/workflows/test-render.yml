@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   render:
@@ -59,3 +59,9 @@ jobs:
           name: test-video
           path: out/*.mp4
           retention-days: 3
+      - name: attach to a draft release (private to repo collaborators; easier to download than an artifact)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="test-render-${{ github.run_id }}"
+          gh release create "$TAG" out/*.mp4 --draft --title "$TAG" --notes "Test render, not published." --target "${{ github.sha }}"

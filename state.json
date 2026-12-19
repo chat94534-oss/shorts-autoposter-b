@@ -2,7 +2,10 @@
  "used": [
   "rip-current",
   "bear-black-or-brown",
-  "lost-at-sea-1"
+  "lost-at-sea-1",
+  "myth-snake-bite",
+  "lost-at-sea-2",
+  "tornado-pick-one"
  ],
  "subjects": [
   "mariana-trench",
@@ -572,5 +575,5 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 3
+ "cycle_i": 6
 }

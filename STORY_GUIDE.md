@@ -79,8 +79,11 @@ workflow, which builds one video with real TTS and keeps it as an Actions artifa
   then the right moves as a ladder (one beat per line, set or cam change each beat), then the outcome.
 - `buddy` always makes the common mistake so the viewer can feel smarter. `you` makes the right call.
 - Every plan has at least one studio shot with a number on the board (a stat, a time or a rule).
-- Series: 3 parts, all `scenario`. Parts 1-2 end on a cliffhanger line plus a "PART N+1" sticker on the last shot;
-  part 3 ends on the loop question. Start a new series whenever no series has unused parts left.
+- Series: 3 parts, all `scenario`. Every part except the last MUST end on a cliffhanger: the last line drops a new
+  danger and stops before the outcome, so the viewer can't tell if you live (e.g. "And you're not breathing.",
+  "And two eyes come up."). Never resolve it, recap it or ask the loop question in a non-final part. The last shot
+  gets a "PART N+1" sticker on the final word. The next part opens by resolving that cliffhanger in its first line.
+  Only the final part ends on the loop question. Start a new series whenever no series has unused parts left.
 - Saturated (skip): lost in the forest, zombie apocalypse, monster/legend match-ups, cold-weather gear, falling elevators.
 - Expressions: never expr "scared" (it is a pose). Never put a set prop on the same spot as a character unless
   the character is inside it (a car) or it surrounds them (bees).

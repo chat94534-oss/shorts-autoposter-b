@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
-import { useThree } from "@react-three/fiber";
+import { useThree, useFrame } from "@react-three/fiber";
+import { Post } from "./engine/post";
 import { World } from "./engine/world";
 import { Director, resolveShots, wordFrame } from "./engine/director";
 import { FPS, Props, Word } from "./engine/plan";
@@ -23,18 +24,26 @@ const TEXT = { fontFamily: `${FONT}, "DejaVu Sans", sans-serif`, paintOrder: "st
 const Scene: React.FC<{ props: Props }> = ({ props }) => {
   const f = useCurrentFrame();
   const { camera, scene, gl } = useThree();
-  const dir = useMemo(() => {
-    gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05;
+  const [dir, post] = useMemo(() => {
+    gl.toneMapping = THREE.NoToneMapping; // the post pass tone-maps (ACES) and grades
     gl.shadowMap.type = THREE.PCFSoftShadowMap;
     scene.fog = new THREE.Fog("#888", 80, 330);
-    return new Director(new World(), props.plan, props.words, props.total);
+    const sz = gl.getDrawingBufferSize(new THREE.Vector2());
+    return [new Director(new World(), props.plan, props.words, props.total), new Post(sz.x, sz.y)] as const;
   }, [gl, scene, props]);
   dir.update(f, camera as THREE.PerspectiveCamera);
-  const s = dir.shots[dir.shotAt(f)], m = dir.w.sets[s.set].mood;
+  const s = dir.shots[dir.shotAt(f)], set = dir.w.sets[s.set], m = set.mood;
   const fog = scene.fog as THREE.Fog;
   fog.color.copy(dir.w.fogColor);
   const thick = s.fx?.includes("smoke") ? 0.35 : s.fx?.includes("dark") ? 0.5 : 1;
   fog.near = m.fog[0] * thick; fog.far = m.fog[1] * thick;
+  const night = s.fx?.includes("night") || s.fx?.includes("dark");
+  // take over rendering (priority 1): scene -> depth-aware post pass (DOF, bloom, ACES, grade) -> screen.
+  // The overlay vignette below stays the channel's main one, so the post vignette is kept light.
+  useFrame(({ gl: r, scene: sc, camera: cm }) => {
+    post.render(r, sc, cm as THREE.PerspectiveCamera, { focus: dir.focus, aperture: dir.aperture, maxBlur: 16,
+      tint: night ? [0.92, 0.97, 1.08] : set.grade ?? [1.03, 1.0, 0.96], vig: 0.16 });
+  }, 1);
   return <primitive object={dir.w.root} dispose={null} />;
 };
 
@@ -53,9 +62,9 @@ const Caption: React.FC<{ words: Word[]; keys: string[] }> = ({ words, keys }) =
   const age = f - Math.round(w.s * FPS);
   const pop = [0.86, 1.06, 1.02, 1][Math.min(3, Math.max(0, age))];
   return (
-    <div style={{ position: "absolute", top: "63%", width: "100%", textAlign: "center", transform: `scale(${pop})` }}>
+    <div style={{ position: "absolute", top: "63%", width: "100%", textAlign: "center", transform: `scale(${pop * (key || num ? 1.08 : 1)})` }}>
       <span style={{ ...TEXT, fontSize: 138, color: num ? RED : key ? GOLD : "#ffffff", letterSpacing: 3,
-        WebkitTextStroke: "16px #000", textShadow: "0 10px 0 rgba(0,0,0,0.85)", textTransform: "uppercase" }}>{txt}</span>
+        WebkitTextStroke: "16px #0c0a0e", paintOrder: "stroke fill", textShadow: "0 10px 22px rgba(0,0,0,0.6), 0 4px 0 #0c0a0e", textTransform: "uppercase" }}>{txt}</span>
     </div>
   );
 };
@@ -107,6 +116,7 @@ export const Survive: React.FC<Props> = (props) => {
       {fx.has("smoke") && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(60,55,55,0.55), rgba(120,110,105,0.35))", opacity: 0.85 + 0.15 * Math.sin(f * 0.07) }} />}
       {fx.has("cold") && <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(200,230,255,0) 45%, rgba(210,235,255,0.8) 100%)" }} />}
       {particles && <Particles f={f} kind={particles} />}
+      {!particles && !fx.has("underwater") && <Motes f={f} kind={fx.has("sparkle") ? "sparkle" : "dust"} />}
       {/* the channel's cinematic vignette on every frame; "dark" closes it in */}
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) ${fx.has("dark") ? 25 : 52}%, rgba(0,0,0,${fx.has("dark") ? 0.92 : 0.62}) 100%)` }} />
       {alert > 0 && <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(255,0,0,0) 45%, rgba(255,0,0,1) 100%)", opacity: alert }} />}
@@ -157,4 +167,22 @@ const Board: React.FC<{ text: string; age: number }> = ({ text, age }) => {
         color: "#ffffff", textTransform: "uppercase", maxWidth: 940, textAlign: "center", lineHeight: 1.1, boxShadow: "0 14px 0 rgba(0,0,0,0.6)" }}>{text}</div>
     </div>
   );
+};
+
+/** soft floating motes in front of the lens: dust in daylight, embers for power scenes, sparkles for magic */
+const Motes: React.FC<{ f: number; kind: "dust" | "embers" | "sparkle" }> = ({ f, kind }) => {
+  const n = kind === "dust" ? 18 : 34, items = [];
+  for (let i = 0; i < n; i++) {
+    const r1 = Math.abs((Math.sin(i * 91.7) * 4375.85) % 1), r2 = Math.abs((Math.sin(i * 17.3) * 9631.1) % 1), r3 = Math.abs((Math.sin(i * 5.1) * 311.7) % 1);
+    const up = kind === "embers" ? 3.5 + r3 * 3 : kind === "sparkle" ? 1.2 : 0.35;
+    const x = r1 * 1080 + Math.sin(f * 0.02 + i) * 40, y = ((r2 * 2100 - f * up) % 2100 + 2100) % 2100 - 90;
+    const size = kind === "dust" ? 6 + r3 * 16 : kind === "embers" ? 5 + r3 * 9 : 6 + r3 * 10;
+    const col = kind === "embers" ? (i % 3 ? "255,120,40" : "255,60,40") : kind === "sparkle" ? "255,240,180" : "255,236,200";
+    const tw = kind === "sparkle" ? 0.5 + 0.5 * Math.sin(f * 0.3 + i * 2) : 1;
+    const op = (kind === "dust" ? 0.28 : 0.85) * tw;
+    items.push(<div key={i} style={{ position: "absolute", left: x, top: y, width: size, height: size, borderRadius: size,
+      background: `radial-gradient(circle, rgba(${col},${op}) 0%, rgba(${col},${op * 0.5}) 40%, rgba(${col},0) 72%)`,
+      filter: kind === "dust" && r3 > 0.6 ? "blur(4px)" : undefined }} />);
+  }
+  return <AbsoluteFill style={{ pointerEvents: "none" }}>{items}</AbsoluteFill>;
 };

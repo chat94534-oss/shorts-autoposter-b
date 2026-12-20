@@ -46,7 +46,9 @@ you (the hero, always "you"), buddy (a friend who makes the wrong move), ranger,
 
 ### acts
 Same as RB (at, expr, pose, talk, face, scale, prop, lift, grow) plus `sink` (0-1: how deep the character is in
-water, snow or sand; persistent). expr and pose lists are the same as RB.
+water, snow or sand; persistent). expr and pose lists are the same as RB, including `power` (braced charging
+stance) and `fist` (punch forward). `aura` (red purple blue gold green white pink; `""` clears it, persists) puts
+glowing flames around a body: use it sparingly, for an adrenaline beat or a "you made it" ending.
 
 ### cam
 Same as RB: wide drone medium close two ots low crane pull push top pov.
@@ -61,7 +63,13 @@ For two characters facing each other use `cam: "two"` or `"ots"`; `medium`/`clos
 
 ### fx
 RB's (shake flash zoom night rain snow redalert slowpush freeze) plus fire smoke quake wind waterrise underwater
-lightning dark heat cold.
+lightning dark heat cold, plus RB's sparkle (twinkles). Soft dust motes float in shots with no other particles.
+
+### Look (Dec 20 2026, same cinematic engine as RB)
+Rounded blocks, soft physically lit materials with a rim light, depth of field on the shot's subject, a little
+bloom, ACES grade, anime-style faces and layered outfits (the hero wears an open rust jacket over a tee). The
+channel keeps its own identity on top: Anton uppercase captions, the red countdown clock, the dark vignette and
+per-set moody skies. Close-ups frame the face mid-screen, under the clock.
 
 ## Check a plan locally without TTS
 `python make_video.py --no-upload --plan topics.json --id <id> --words w.json` (w.json = word timings:

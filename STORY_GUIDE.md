@@ -3,7 +3,7 @@
 Every video is one entry in `topics.json` (a JSON array): the narration lines plus a shot plan. The renderer
 (`scene/`, three.js in Remotion, no GPU) turns it into a 1080x1920 Short with the recurring hero, word-by-word
 captions, a red countdown clock, an original tension bed and sound effects. `make_video.py` only picks entries that
-have `lines` and `shots`. Keep 20+ unused plans in the bank (3 post per day).
+have `lines` and `shots`. Keep 70+ unused plans in the bank (5 post per day, so two weeks; user's call, Dec 21).
 
 ## Top level
 - id (kebab), format, title, description, tags, keys (caption words shown in yellow), lines, shots

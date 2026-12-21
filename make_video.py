@@ -38,7 +38,7 @@ HISTORY_CSV = os.path.join(LOGS_DIR, "history.csv")
 TOKEN_EXPIRED_FLAG = os.path.join(LOGS_DIR, "TOKEN_EXPIRED.txt")
 TZ = ZoneInfo("America/New_York")
 # 3 a day (a render takes ~10 min on the runner). Never publish outside 10:30 AM - 9:30 PM ET.
-PUBLISH_SLOTS = [(12, 30), (16, 30), (20, 30)]
+PUBLISH_SLOTS = [(11, 30), (14, 0), (16, 30), (19, 0), (21, 0)]  # ET, 5 a day
 WINDOW = ((10, 30), (21, 30))
 CYCLE = ["scenario", "choice", "scenario", "myth"]
 FPS = 30
@@ -187,12 +187,12 @@ def _at(hm):
 
 def in_window():
     now = dt.datetime.now(TZ)
-    return _at(WINDOW[0]) <= now <= _at(WINDOW[1]) - dt.timedelta(minutes=15)
+    return _at(WINDOW[0]) <= now <= _at(WINDOW[1]) - dt.timedelta(minutes=30)  # a render takes up to ~25 min
 
 
 def slot_publish_time(idx):
     when = _at(PUBLISH_SLOTS[idx])
-    if when <= dt.datetime.now(TZ) + dt.timedelta(minutes=20):
+    if when <= dt.datetime.now(TZ) + dt.timedelta(minutes=30):  # leave time for the render
         return None
     return when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

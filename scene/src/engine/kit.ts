@@ -2,52 +2,42 @@
 // Shared building blocks: toon materials, ink hulls (inverted-hull outlines, the cheap stand-in for the
 // cartoon-3d-short InkPass), canvas textures for signs/faces, sprite stickers.
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 export const INK = "#0b0a0c";
-const grad = (() => {
-  // 3-step toon ramp: shade / mid / lit (two-tone look of the cartoon-3d-short style)
-  const d = new Uint8Array([92, 92, 92, 255, 178, 178, 178, 255, 255, 255, 255, 255]);
-  const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
-  t.minFilter = t.magFilter = THREE.NearestFilter;
-  t.needsUpdate = true;
-  return t;
-})();
-
+// Soft "studio render" look (Dec 2026): physically lit plastic blocks with rounded edges, warm key light and
+// soft shadows instead of the earlier flat toon ramp + black ink outlines. `toon()` keeps its name so the
+// set builders did not need to change.
 const matCache = new Map<string, THREE.Material>();
 export const toon = (color: string, emissive = 0) => {
   const k = color + "|" + emissive;
   if (!matCache.has(k)) {
-    const m = new THREE.MeshToonMaterial({ color, gradientMap: grad });
-    if (emissive) { m.emissive = new THREE.Color(color); m.emissiveIntensity = emissive; }
+    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.0 });
+    if (emissive) { m.emissive = new THREE.Color(color); m.emissiveIntensity = emissive * 1.4; }
     matCache.set(k, m);
   }
   return matCache.get(k)!;
 };
-const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+/** outlines are gone in the soft look; kept as a no-op so callers stay unchanged */
+export const ink = (m: THREE.Mesh, _w?: number, _h?: number, _d?: number, _t?: number) => m;
 
-/** inverted hull with a constant world thickness t on every side of a w*h*d box-like mesh */
-export const ink = (m: THREE.Mesh, w: number, h: number, d: number, t = 0.045) => {
-  const o = new THREE.Mesh(m.geometry, inkMat);
-  o.scale.set(1 + (2 * t) / w, 1 + (2 * t) / h, 1 + (2 * t) / d);
-  o.castShadow = false; o.receiveShadow = false;
-  m.add(o);
-  return m;
-};
-
-const boxGeo = new Map<string, THREE.BoxGeometry>();
-export const geo = (w: number, h: number, d: number) => {
-  const k = `${w}|${h}|${d}`;
-  if (!boxGeo.has(k)) boxGeo.set(k, new THREE.BoxGeometry(w, h, d));
+const boxGeo = new Map<string, THREE.BufferGeometry>();
+/** rounded box (bevel scales with the smallest side, so thin panels stay crisp) */
+export const geo = (w: number, h: number, d: number, seg = 1) => {
+  const k = `${w}|${h}|${d}|${seg}`;
+  if (!boxGeo.has(k)) {
+    const r = Math.min(0.14, Math.min(w, h, d) * 0.12);
+    boxGeo.set(k, r < 0.015 || Math.max(w, h, d) > 6 ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, seg, r));
+  }
   return boxGeo.get(k)!;
 };
 
 export const box = (parent: THREE.Object3D, w: number, h: number, d: number, color: string | THREE.Material | THREE.Material[],
-  x = 0, y = 0, z = 0, t: number | false = 0.045) => {
+  x = 0, y = 0, z = 0, _t: number | false = 0.045) => {
   const mat = typeof color === "string" ? toon(color) : color;
   const m = new THREE.Mesh(geo(w, h, d), mat as THREE.Material);
   m.position.set(x, y, z);
   m.castShadow = true; m.receiveShadow = true;
-  if (t !== false) ink(m, w, h, d, t);
   parent.add(m);
   return m;
 };
@@ -78,7 +68,7 @@ export const sign = (parent: THREE.Object3D, text: string, bg: string, fg: strin
   const tex = signTex(text, bg, fg, 512, Math.round((512 * h) / w), font);
   const faceM = new THREE.MeshBasicMaterial({ map: tex });
   const side = toon(bg);
-  const m = new THREE.Mesh(geo(w, h, 0.18), [side, side, side, side, faceM, side]);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.18), [side, side, side, side, faceM, side]);
   m.position.set(x, y, z); m.rotation.y = ry;
   ink(m, w, h, 0.18, 0.04);
   parent.add(m);

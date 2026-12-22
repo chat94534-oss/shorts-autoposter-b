@@ -366,10 +366,10 @@
    "There. Your glove, sticking out of the snow.",
    "He doesn't dig straight down. He digs in from the side.",
    "It's faster, and he won't stand on your air.",
-   "Fourteen minutes. Your face is out. You're breathing.",
-   "But the sun is going down.",
-   "The wind picks up.",
-   "And the snow starts falling again."
+   "Fourteen minutes. He's still digging, and you've stopped moving.",
+   "Your lips are turning blue.",
+   "He clears the snow off your face.",
+   "And you're not breathing."
   ],
   "shots": [
    {
@@ -566,12 +566,18 @@
    {
     "line": 10,
     "set": "mountain",
-    "cam": "close",
-    "on": "you",
+    "cam": "medium",
+    "on": "buddy",
     "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "hold",
+      "prop": "shovel"
+     },
      "you": {
       "at": "c",
-      "expr": "cry",
+      "expr": "sleepy",
       "pose": "idle",
       "sink": 0.8
      }
@@ -579,37 +585,45 @@
     "stickers": [
      {
       "text": "14:00",
-      "color": "#3ddc84"
+      "color": "#ff4a3a"
      }
     ]
    },
    {
     "line": 11,
-    "cam": "wide",
+    "cam": "close",
+    "on": "you",
     "acts": {
      "you": {
       "at": "c",
-      "expr": "worried",
-      "pose": "sit",
-      "sink": 0.4
-     },
-     "buddy": {
-      "at": "l",
-      "expr": "worried",
-      "pose": "idle"
+      "expr": "sleepy",
+      "pose": "idle",
+      "sink": 0.8,
+      "tint": "#9fc4ff"
      }
     },
     "fx": [
-     "night"
+     "cold"
     ]
    },
    {
     "line": 12,
-    "cam": "drone",
-    "fx": [
-     "night",
-     "wind"
-    ]
+    "cam": "two",
+    "on": "buddy",
+    "with": "you",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "nervous",
+      "pose": "hug"
+     },
+     "you": {
+      "at": "c",
+      "expr": "sleepy",
+      "pose": "idle",
+      "sink": 0.7
+     }
+    }
    },
    {
     "line": 13,
@@ -618,9 +632,9 @@
     "acts": {
      "you": {
       "at": "c",
-      "expr": "shocked",
-      "pose": "shiver",
-      "sink": 0.4
+      "expr": "sleepy",
+      "pose": "idle",
+      "sink": 0.7
      }
     },
     "stickers": [
@@ -631,9 +645,8 @@
      }
     ],
     "fx": [
-     "night",
-     "snow",
-     "slowpush"
+     "slowpush",
+     "freeze"
     ]
    }
   ]
@@ -662,7 +675,7 @@
   "series": "avalanche",
   "part": 3,
   "lines": [
-   "You survived the avalanche. Now survive the night.",
+   "You cough up snow. You're breathing. Now survive the night.",
    "Your buddy wants to hike down in the dark.",
    "In a blizzard, you'd walk right off a cliff.",
    "So you dig into the snow instead.",
@@ -681,12 +694,36 @@
    {
     "line": 0,
     "set": "mountain",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "shiver",
+      "sink": 0.4,
+      "tint": null
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "cry",
+      "pose": "hug"
+     }
+    },
+    "fx": [
+     "snow"
+    ]
+   },
+   {
+    "line": 0,
+    "w": 5,
     "cam": "wide",
     "acts": {
      "you": {
       "at": "c",
       "expr": "nervous",
-      "pose": "shiver"
+      "pose": "shiver",
+      "sink": 0
      },
      "buddy": {
       "at": "l",

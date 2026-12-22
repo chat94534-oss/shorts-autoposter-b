@@ -16,6 +16,7 @@ import argparse
 import os
 import sys
 
+from google.auth.exceptions import GoogleAuthError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -80,7 +81,8 @@ def upload(args):
     print(f"Uploading {args.video} ...")
     response = None
     while response is None:
-        status, response = request.next_chunk()
+        # Retries continue the same upload session, so they cannot create a second video.
+        status, response = request.next_chunk(num_retries=5)
         if status:
             print(f"  {int(status.progress() * 100)}%")
 
@@ -108,11 +110,18 @@ def main():
         print(f"Video not found: {args.video}", file=sys.stderr)
         sys.exit(1)
 
+    # Exit 1 = certainly not on YouTube, safe to try again. Exit 3 = the connection broke, it may be there.
     try:
         upload(args)
     except HttpError as e:
         print(f"YouTube API error: {e}", file=sys.stderr)
+        sys.exit(1 if e.resp.status < 500 else 3)
+    except GoogleAuthError as e:
+        print(f"Sign-in failed: {type(e).__name__}: {e}", file=sys.stderr)
         sys.exit(1)
+    except Exception as e:  # noqa: BLE001
+        print(f"Upload broke off: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(3)
 
 
 if __name__ == "__main__":

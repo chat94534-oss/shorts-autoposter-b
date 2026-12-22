@@ -10,7 +10,6 @@ Usage:
   python make_video.py --no-upload --plan p.json --words w.json   # skip TTS (local test)
 """
 import argparse
-import csv
 import datetime as dt
 import json
 import os
@@ -21,6 +20,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 import audio
+import ledger
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -34,10 +34,9 @@ TOPICS_FILE = os.path.join(HERE, "topics.json")
 STATE_FILE = os.path.join(HERE, "state.json")
 LOGS_DIR = os.path.join(HERE, "logs")
 OUT_DIR = os.path.join(HERE, "out")
-HISTORY_CSV = os.path.join(LOGS_DIR, "history.csv")
 TOKEN_EXPIRED_FLAG = os.path.join(LOGS_DIR, "TOKEN_EXPIRED.txt")
 TZ = ZoneInfo("America/New_York")
-# 3 a day (a render takes ~10 min on the runner). Never publish outside 10:30 AM - 9:30 PM ET.
+# A render takes 15-30 min on the runner. Never publish outside 10:30 AM - 9:30 PM ET.
 PUBLISH_SLOTS = [(11, 30), (14, 0), (16, 30), (19, 0), (21, 0)]  # ET, 5 a day
 WINDOW = ((10, 30), (21, 30))
 CYCLE = ["scenario", "choice", "scenario", "myth"]
@@ -48,6 +47,10 @@ DEFAULT_TAGS = ["would you survive", "survival", "survival tips", "animation", "
 # the composition length is computed here.
 TAIL = 0.45
 TARGET_SECONDS = (28, 36)
+
+
+class UploadUncertain(RuntimeError):
+    """The upload broke off and the video may be on the channel, so its plan must not be used again."""
 
 
 def safe(text):
@@ -76,9 +79,11 @@ def is_plan(t):
     return isinstance(t, dict) and isinstance(t.get("lines"), list) and isinstance(t.get("shots"), list)
 
 
-def pick_topic(topics, state):
-    """Next plan in the format rotation. A series part waits while a lower part is still in the bank."""
-    plans = [t for t in topics if is_plan(t)]
+def pick_topic(led):
+    """Next plan in the format rotation that was never posted. A series part waits while a lower part is still
+    in the bank."""
+    state = led["state"]
+    plans = [t for t in led["topics"] if is_plan(t) and not ledger.is_posted(t, led)]
     held = set()
     for t in plans:
         if t.get("series") and any(o.get("series") == t["series"] and o.get("part", 1) < t.get("part", 1) for o in plans):
@@ -157,27 +162,16 @@ def upload(video, plan, publish_at=None, privacy="public"):
             with open(TOKEN_EXPIRED_FLAG, "w", encoding="utf-8") as f:
                 f.write(dt.datetime.now().isoformat() + "\nYouTube token expired. Run youtube_authorize.py and update the TOKEN_JSON secret.\n")
             raise RuntimeError("TOKEN EXPIRED: run youtube_authorize.py")
+        if r.returncode != 1:  # youtube_upload.py exits 1 only when the video is certainly not on YouTube
+            raise UploadUncertain(safe(out[-500:]))
         raise RuntimeError(f"upload failed: {safe(out[-500:])}")
     if os.path.exists(TOKEN_EXPIRED_FLAG):
         os.remove(TOKEN_EXPIRED_FLAG)
 
 
-def append_history(topic_id, privacy, day):
-    os.makedirs(LOGS_DIR, exist_ok=True)
-    new = not os.path.exists(HISTORY_CSV)
-    with open(HISTORY_CSV, "a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        if new:
-            w.writerow(["date", "topic_id", "privacy"])
-        w.writerow([day, topic_id, privacy])
-
-
-def slots_filled_today():
-    if not os.path.exists(HISTORY_CSV):
-        return 0
+def slots_filled_today(led):
     today = dt.datetime.now(TZ).date().isoformat()
-    with open(HISTORY_CSV, newline="", encoding="utf-8") as f:
-        return sum(1 for r in csv.reader(f) if len(r) >= 3 and r[0] == today and r[2] in ("public", "scheduled"))
+    return sum(1 for r in led["history"] if len(r) >= 3 and r[0] == today and r[2] in ("public", "scheduled"))
 
 
 def _at(hm):
@@ -185,9 +179,10 @@ def _at(hm):
     return now.replace(hour=hm[0], minute=hm[1], second=0, microsecond=0)
 
 
-def in_window():
+def in_window(spare_minutes=0):
+    """Is posting allowed now? Pass spare_minutes=30 before a render, which takes that long."""
     now = dt.datetime.now(TZ)
-    return _at(WINDOW[0]) <= now <= _at(WINDOW[1]) - dt.timedelta(minutes=30)  # a render takes up to ~25 min
+    return _at(WINDOW[0]) <= now <= _at(WINDOW[1]) - dt.timedelta(minutes=spare_minutes)
 
 
 def slot_publish_time(idx):
@@ -197,38 +192,51 @@ def slot_publish_time(idx):
     return when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def still_ahead(publish_at):
+    when = dt.datetime.strptime(publish_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    return when > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=2)
+
+
 def produce_one(args, publish_at):
-    day = dt.datetime.now(TZ).date().isoformat()
-    topics = load_json(TOPICS_FILE, [])
-    state = load_json(STATE_FILE, {})
-    state.setdefault("cycle_i", 0)
-    topic = next((t for t in topics if t.get("id") == args.id), None) if args.id else pick_topic(topics, state)
+    if args.no_upload:
+        led = {"topics": load_json(TOPICS_FILE, []), "state": load_json(STATE_FILE, {}), "history": []}
+    else:
+        led = ledger.load()  # always the newest main, never the files this job was checked out with
+    topic = next((t for t in led["topics"] if t.get("id") == args.id), None) if args.id else pick_topic(led)
     if not topic:
         os.makedirs(LOGS_DIR, exist_ok=True)
         open(os.path.join(LOGS_DIR, "BANK_EMPTY.txt"), "w").write(dt.datetime.now().isoformat())
-        raise SystemExit("Topic bank has no 3D plans.")
+        raise SystemExit("Topic bank has no unused 3D plans.")
+    if not args.no_upload and ledger.is_posted(topic, led):
+        raise SystemExit(f"{topic['id']} was already posted.")
     log(f"Topic: {topic['id']} ({topic.get('format', 'scenario')}) {safe(topic.get('title', ''))}")
     video = build(topic)
     if args.no_upload:
         log(f"--no-upload: kept {video}")
         return
-    if publish_at:
-        log(f"Uploading, scheduled for {publish_at}...")
-        upload(video, topic, publish_at=publish_at)
-        privacy = "scheduled"
-    else:
-        upload(video, topic, privacy=args.privacy)
-        privacy = args.privacy
-    log("Uploaded.")
-    topics = [t for t in load_json(TOPICS_FILE, []) if t.get("id") != topic["id"]]
-    save_json(TOPICS_FILE, topics)
-    if topic.get("format", "scenario") == CYCLE[state["cycle_i"] % len(CYCLE)]:
-        state["cycle_i"] += 1
-    state.setdefault("used", []).append(topic["id"])
-    save_json(STATE_FILE, state)
-    append_history(topic["id"], privacy, day)
+    if publish_at and not still_ahead(publish_at):
+        log("The slot passed during the render; posting now instead.")
+        publish_at = None
+    if not publish_at and not in_window():
+        log("The posting window closed during the render; nothing was posted and the plan stays in the bank.")
+        os.remove(video)
+        return
+    privacy = "scheduled" if publish_at else args.privacy
+    day = dt.datetime.now(TZ).date().isoformat()
+    advance = topic.get("format", "scenario") == CYCLE[led["state"].get("cycle_i", 0) % len(CYCLE)]
+    led = ledger.claim(topic, privacy, day, advance)
+    log(f"Uploading, scheduled for {publish_at}..." if publish_at else "Uploading...")
+    try:
+        upload(video, topic, publish_at=publish_at, privacy=args.privacy)
+    except UploadUncertain:
+        log(f"The upload of {topic['id']} broke off, so it may or may not be on the channel. It will not be used "
+            "again; check YouTube Studio.")
+        raise
+    except Exception:
+        ledger.release(topic, privacy, day, advance)
+        raise
     os.remove(video)
-    log(f"Done. {sum(1 for t in topics if is_plan(t))} plans left in the bank.")
+    log(f"Uploaded. {sum(1 for t in led['topics'] if is_plan(t))} plans left in the bank.")
 
 
 def main():
@@ -252,19 +260,19 @@ def main():
         produce_one(args, None)
         return
     if not args.fill_day:
-        if not in_window():
+        if not in_window(30):
             raise SystemExit("Refusing to post now: outside the 10:30 AM - 9:30 PM ET posting window.")
         for _ in range(max(1, args.count)):
             produce_one(args, None)
         return
     total = len(PUBLISH_SLOTS)
-    done = slots_filled_today()
+    done = slots_filled_today(ledger.load())
     if done >= total:
         log("All slots for today are already filled.")
         return
     for idx in range(done, total):
         publish_at = slot_publish_time(idx)
-        if publish_at is None and not in_window():
+        if publish_at is None and not in_window(30):
             log(f"slot {idx + 1} has passed and it is outside the posting window; skipping it.")
             continue
         try:

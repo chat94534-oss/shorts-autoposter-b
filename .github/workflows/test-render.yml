@@ -4,7 +4,7 @@ name: test-render
 on:
   push:
     branches: ["claude/**"]
-    paths: ["scene/**", "make_video.py", "audio.py", "topics.json", ".github/workflows/test-render.yml"]
+    paths: ["scene/**", "make_video.py", "audio.py", "ledger.py", "youtube_upload.py", "test_no_repeats.py", "topics.json", ".github/workflows/test-render.yml"]
   workflow_dispatch:
     inputs:
       id:
@@ -44,6 +44,8 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           cd scene && npm ci --no-audit --no-fund
+      - name: check that a plan can never post twice
+        run: python -m unittest -v test_no_repeats
       - name: check plans
         run: python validate_plans.py || echo "::warning::some plans use names the renderer does not know"
       - name: build one video (no upload)

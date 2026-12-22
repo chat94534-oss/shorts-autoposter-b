@@ -3,9 +3,9 @@ on:
   schedule:
     # One generation run builds the day's 5 videos and hands them to YouTube's scheduler (publishAt
     # 11:30 AM, 2:00, 4:30, 7:00 and 9:00 PM ET). Later runs only catch up on missed slots. Scheduled runs
-    # often start hours late, so the first one is early. Times are UTC.
+    # often start 5 to 9 hours late, so the first one is right after midnight ET. Times are UTC.
     # make_video.py never posts outside 10:30 AM - 9:30 PM ET, whenever a run starts.
-    - cron: "0 11 * * *"
+    - cron: "30 5 * * *"
     - cron: "0 13 * * *"
     - cron: "0 17 * * *"
     - cron: "30 20 * * *"
@@ -31,6 +31,10 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The branch as it is now. The default is the commit from when the run was triggered, which is out of
+          # date if the run waited for another one to finish.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -80,14 +84,3 @@ jobs:
       - name: remove secrets
         if: always()
         run: rm -f client_secret.json token.json
-      - name: persist bank/state
-        if: always() && github.event.inputs.mode != 'test'
-        run: |
-          git config user.name "autopost"
-          git config user.email "autopost@users.noreply.github.com"
-          git add topics.json state.json logs/history.csv 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "state: $(date -u +%Y-%m-%d\ %H:%M) UTC [skip ci]"
-            git pull --rebase
-            git push
-          fi

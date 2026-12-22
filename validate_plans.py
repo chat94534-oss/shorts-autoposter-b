@@ -4,10 +4,13 @@
 Usage: python validate_plans.py [topics.json]   -> prints problems, exits 1 if any.
 The name lists are read from scene/src/engine/*.ts so they stay in sync with the renderer.
 """
+import csv
 import json
 import os
 import re
 import sys
+
+import ledger
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.join(HERE, "scene", "src", "engine")
@@ -99,6 +102,12 @@ def main():
     errs = [e for p in plans for e in check(p)]
     ids = [p.get("id") for p in plans]
     errs += [f"duplicate id {i}" for i in set(ids) if ids.count(i) > 1]
+    titles = [ledger.title_key(p.get("title", "")) for p in plans]
+    errs += [f"duplicate title: {t}" for t in set(titles) if titles.count(t) > 1]
+    led = {"state": json.load(open(os.path.join(HERE, ledger.STATE), encoding="utf-8")),
+           "history": list(csv.reader(open(os.path.join(HERE, ledger.HISTORY), encoding="utf-8", newline="")))}
+    errs += [f"{p['id']}: this id or title was already posted, so it would never be picked"
+             for p in plans if p.get("id") and p.get("title") and ledger.is_posted(p, led)]
     print("\n".join(errs) if errs else f"OK: {len(plans)} plans")
     sys.exit(1 if errs else 0)
 

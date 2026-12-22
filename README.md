@@ -9,6 +9,9 @@ One generation run per day builds every slot at once and hands each video to the
 platform's own scheduler (5 a day), so a missed cron costs nothing: later runs measure the
 gap from what actually posted and fill only what is missing. Nothing ever posts outside 10:30 AM - 9:30 PM ET.
 
+A plan is claimed on `main` before its video uploads (`ledger.py`), so no plan can post twice: if the claim can't be
+saved, nothing uploads. `python -m unittest test_no_repeats` checks this. Expect one `claim:` commit per post.
+
 ## Configuration
 Credentials are supplied as repository secrets and are never committed. Copy the
 OAuth client into place and run `youtube_authorize.py` once to mint a token.

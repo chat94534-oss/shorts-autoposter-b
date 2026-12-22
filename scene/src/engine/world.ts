@@ -29,7 +29,7 @@ const tileTex = (a: string, b: string, n = 8, rep = 30, round = 12) => {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep);
   return t;
 };
-const texMat = (t: THREE.Texture) => new THREE.MeshToonMaterial({ map: t, gradientMap: (toon("#fff") as THREE.MeshToonMaterial).gradientMap });
+const texMat = (t: THREE.Texture) => new THREE.MeshStandardMaterial({ map: t, roughness: 0.65 });
 
 type B = { x: number; z: number; w: number; h: number; d: number; wall: string; roof: string; face: number };
 const building = (root: THREE.Object3D, b: B, signText?: [string, string, string]) => {
@@ -148,6 +148,8 @@ export type SetDef = {
   floor: THREE.Mesh; floorMat: THREE.Material;
   board?: THREE.Mesh; crowdRing: [number, number][];
   mood: Mood;
+  /** colour grade multiplier for the post pass (cinematic look, Dec 2026) */
+  grade?: [number, number, number];
   /** how deep characters stand in water/snow by default, and spots that lift them (a boat deck) */
   sink?: number; lifts?: Record<string, number>;
   flood: THREE.Mesh;
@@ -155,13 +157,13 @@ export type SetDef = {
 
 // Final Seconds cast: a recurring hero ("you") in a rust survival jacket and teal beanie, plus helpers.
 export const CAST_LOOKS: Record<string, Look> = {
-  you: { skin: "#d9a07c", shirt: "#c4451f", pants: "#3a3f2c", hair: "#2a1a10", hairStyle: "messy", headwear: "beanie", headColor: "#1f6f78", shoes: "#5a3a22" },
-  buddy: { skin: "#f0c7a2", shirt: "#6a7f3a", pants: "#2f3440", hair: "#b8742f", hairStyle: "short", headwear: "cap", headColor: "#d9b25a" },
-  ranger: { skin: "#b57a52", shirt: "#6b5a35", pants: "#3a3a2a", hair: "#151515", hairStyle: "short", headwear: "tophat", headColor: "#7a6a40" },
-  diver: { skin: "#e8b48f", shirt: "#1b2a3a", pants: "#1b2a3a", hair: "#3b2a20", hairStyle: "short", glasses: true, shoes: "#f2c230" },
-  pilot: { skin: "#8d5a3b", shirt: "#e9eef2", pants: "#2b3550", hair: "#151515", hairStyle: "bald", tie: "#2b3550", headwear: "cap", headColor: "#2b3550" },
-  medic: { skin: "#f1c6a6", shirt: "#e9f2f2", pants: "#3d6f8c", hair: "#6b4a2b", hairStyle: "bun", apron: "#d23a3a" },
-  local: { skin: "#a8724c", shirt: "#d9c49a", pants: "#5a4a3a", hair: "#d8d8d8", hairStyle: "short", beard: "#d8d8d8" },
+  you: { skin: "#f0c09a", shirt: "#e9e2d0", jacket: "#c4451f", lapel: "#8a2e14", pants: "#3a3f2c", hair: "#2a1a10", hairStyle: "messy", headwear: "beanie", headColor: "#1f6f78", shoes: "#5a3a22", belt: "#2a2018", iris: "#7a4a22" },
+  buddy: { skin: "#f6d2b0", shirt: "#6a7f3a", collar: "#556a2c", pants: "#2f3440", hair: "#b8742f", hairStyle: "swoop", headwear: "cap", headColor: "#d9b25a", iris: "#2f7a4a", shoes: "#c0392b" },
+  ranger: { skin: "#b57a52", shirt: "#d9c49a", jacket: "#6b5a35", pants: "#3a3a2a", hair: "#151515", hairStyle: "short", headwear: "tophat", headColor: "#7a6a40", belt: "#2a2018", blush: false },
+  diver: { skin: "#e8b48f", shirt: "#1b2a3a", pants: "#1b2a3a", hair: "#3b2a20", hairStyle: "short", glasses: true, shoes: "#f2c230", stripe: "#f2c230", iris: "#3a6a8a" },
+  pilot: { skin: "#9a6342", shirt: "#e9eef2", jacket: "#2b3550", lapel: "#d9b25a", pants: "#2b3550", hair: "#151515", hairStyle: "bald", tie: "#2b3550", headwear: "cap", headColor: "#2b3550", blush: false },
+  medic: { skin: "#f6d0b4", shirt: "#e9f2f2", collar: "#3d6f8c", pants: "#3d6f8c", hair: "#6b4a2b", hairStyle: "bun", apron: "#d23a3a", iris: "#4a6a8a" },
+  local: { skin: "#a8724c", shirt: "#d9c49a", jacket: "#5a4a3a", pants: "#5a4a3a", hair: "#d8d8d8", hairStyle: "short", beard: "#d8d8d8", blush: false },
 };
 
 const pine = (root: THREE.Object3D, x: number, z: number, s = 1, col = "#2f5a3a", snow = false) => {
@@ -180,7 +182,7 @@ const mound = (root: THREE.Object3D, x: number, z: number, w: number, h: number,
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon(col));
   m.scale.set(w / 2, h, d / 2); m.position.set(x, -0.2, z); m.receiveShadow = true; m.castShadow = false; root.add(m); return m;
 };
-const waterMat = () => new THREE.MeshToonMaterial({ color: "#2a6f8f", emissive: new THREE.Color("#0e3a52"), emissiveIntensity: 0.35, transparent: true, opacity: 0.92 });
+const waterMat = () => new THREE.MeshStandardMaterial({ color: "#2a6f8f", emissive: new THREE.Color("#0e3a52"), emissiveIntensity: 0.45, roughness: 0.18, metalness: 0.1, transparent: true, opacity: 0.92 });
 const flat = (root: THREE.Object3D, w: number, d: number, mat: THREE.Material, x = 0, y = 0.02, z = 0) => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; root.add(m); return m;
 };
@@ -205,20 +207,22 @@ export const screenTex = (text: string) => {
 
 export class World {
   root = new THREE.Group();
-  sun: THREE.DirectionalLight; hemi: THREE.HemisphereLight;
+  sun: THREE.DirectionalLight; hemi: THREE.HemisphereLight; rim: THREE.DirectionalLight;
   sky: THREE.Mesh;
   sets: Record<string, SetDef> = {};
   cast: Record<string, Char> = {};
   crowd: Char[] = [];
-  lavaMat = new THREE.MeshToonMaterial({ color: "#ff5a1f", emissive: new THREE.Color("#ff3a00"), emissiveIntensity: 0.6 });
+  lavaMat = new THREE.MeshStandardMaterial({ color: "#ff5a1f", emissive: new THREE.Color("#ff3a00"), emissiveIntensity: 1.2, roughness: 0.5 });
   setProps: THREE.Group[] = [];
   fogColor = new THREE.Color(SKY_HOR);
   constructor() {
     const R = this.root;
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMat); this.sky.renderOrder = -10; R.add(this.sky);
     this.hemi = new THREE.HemisphereLight("#dfeeff", "#b49f80", 1.15); R.add(this.hemi);
+    // back/rim light: separates the cast from the background (cinematic look)
+    this.rim = new THREE.DirectionalLight("#ffd6a8", 1.4); R.add(this.rim); R.add(this.rim.target);
     this.sun = new THREE.DirectionalLight("#fff3dc", 2.4);
-    this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.radius = 4;
     const sc = this.sun.shadow.camera; sc.left = -45; sc.right = 45; sc.top = 50; sc.bottom = -40; sc.near = 1; sc.far = 220;
     this.sun.shadow.bias = -0.0008; this.sun.shadow.normalBias = 0.04;
     R.add(this.sun); R.add(this.sun.target);
@@ -410,20 +414,24 @@ export class World {
       wide: { p: [0, 7, 24], l: [0, 6, -4] } as SetDef["wide"], crowdRing: this.ring(0, 0, 11, 14, 200, 340),
       mood: { top: "#0c080a", hor: "#2a1418", fog: [60, 240], hemi: ["#ffd0c8", "#2a1010", 0.75], sun: ["#ffe0d8", 1.6] } as Mood };
   }
-  setBoard(text: string) { const b = this.sets.studio.board!; (b.material as THREE.MeshBasicMaterial).map = screenTex(text); }
+  setBoard(set: SetDef, text: string) { const b = set.board; if (!b) return; const m = b.material as THREE.MeshBasicMaterial; m.map = screenTex(text); m.needsUpdate = true; }
   /** a prop standing in a set (spawned per plan) */
   placeProp(setName: string, name: string, x: number, z: number, scale = 1) {
     const s = this.sets[setName]; const p = makeProp(name); p.scale.setScalar(scale * 2.2); p.position.set(x, 0, z); s.root.add(p); this.setProps.push(p); return p;
   }
   /** per-set sky, fog and light; night and dark push it toward night */
-  setMood(m: Mood, night: boolean, dark: boolean) {
+  setMood(m: Mood, night: boolean, dark: boolean, ox = 0) {
     const top = new THREE.Color(m.top), hor = new THREE.Color(m.hor);
     if (night) { top.lerp(new THREE.Color(NIGHT_TOP), 0.85); hor.lerp(new THREE.Color(NIGHT_HOR), 0.8); }
     skyMat.uniforms.top.value.copy(top); skyMat.uniforms.hor.value.copy(hor);
     this.fogColor.copy(hor);
     const k = (night ? 0.45 : 1) * (dark ? 0.5 : 1);
-    this.hemi.color.set(m.hemi[0]); this.hemi.groundColor.set(m.hemi[1]); this.hemi.intensity = m.hemi[2] * k;
-    this.sun.color.set(night ? "#9fb4ff" : m.sun[0]); this.sun.intensity = m.sun[1] * k;
+    // soft physically-lit materials (Dec 2026 cinematic look) need a bit more light than the old toon ramp
+    this.hemi.color.set(m.hemi[0]); this.hemi.groundColor.set(m.hemi[1]); this.hemi.intensity = m.hemi[2] * k * 1.15;
+    this.sun.color.set(night ? "#9fb4ff" : m.sun[0]); this.sun.intensity = m.sun[1] * k * 1.25;
+    // rim light from behind the set, warm by day, moonlit blue at night
+    this.rim.color.set(night || dark ? "#6f8cff" : m.sun[0]); this.rim.intensity = (night ? 1.6 : 1.4) * (dark ? 0.7 : 1);
+    this.rim.position.set(ox - 20, 30, -50); this.rim.target.position.set(ox, 2, 0); this.rim.target.updateMatrixWorld();
   }
 }
 export { INK };

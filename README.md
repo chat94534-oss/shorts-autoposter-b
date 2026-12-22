@@ -6,7 +6,7 @@ Runs entirely on GitHub Actions. How to write plans: `STORY_GUIDE.md`.
 
 ## How it runs
 One generation run per day builds every slot at once and hands each video to the
-platform's own scheduler (3 a day), so a missed cron costs nothing: later runs measure the
+platform's own scheduler (5 a day), so a missed cron costs nothing: later runs measure the
 gap from what actually posted and fill only what is missing. Nothing ever posts outside 10:30 AM - 9:30 PM ET.
 
 ## Configuration

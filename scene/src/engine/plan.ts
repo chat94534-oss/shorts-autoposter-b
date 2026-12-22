@@ -11,13 +11,14 @@ export type Act = {
   scale?: number; neck?: number; stack?: number; stackColor?: string; tint?: string | null; prop?: string;
   lift?: number;        // height above the ground (floating, flying, on a roof)
   sink?: number;        // 0-1: how deep in water / snow / sand (persistent)
+  aura?: string;        // power aura colour: red purple blue gold green white pink ("" clears; persists)
   grow?: boolean;       // animate scale/neck/stack changes over the shot instead of snapping
 };
 export type CrowdAct = { mood?: "walk" | "idle" | "watch" | "cheer" | "shocked" | "laugh" | "scared" | "run" | "frozen" | "dance" | "sleep" | "hidden"; stack?: [number, number]; stackColor?: string; scale?: [number, number]; neck?: [number, number]; tint?: string | null; prop?: string; expr?: Expr };
 export type Sticker = { text: string; color?: string; on?: string; w?: number; size?: number; dur?: number };
 export type CamType = "wide" | "drone" | "medium" | "close" | "two" | "ots" | "low" | "crane" | "pull" | "push" | "top" | "pov";
 export type Fx = "shake" | "flash" | "zoom" | "lava" | "night" | "rain" | "snow" | "confetti" | "redalert" | "slowpush" | "freeze" | "hearts"
-  | "fire" | "smoke" | "quake" | "wind" | "waterrise" | "underwater" | "lightning" | "dark" | "heat" | "cold";
+  | "fire" | "smoke" | "quake" | "wind" | "waterrise" | "underwater" | "lightning" | "dark" | "heat" | "cold" | "sparkle" | "embers";
 export type Shot = {
   line: number; w?: number; set?: string; cam?: CamType; on?: string; with?: string;
   acts?: Record<string, Act>; crowd?: CrowdAct; stickers?: Sticker[]; fx?: Fx[]; board?: string;

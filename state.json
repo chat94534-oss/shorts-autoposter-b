@@ -5,7 +5,15 @@
   "lost-at-sea-1",
   "myth-snake-bite",
   "lost-at-sea-2",
-  "tornado-pick-one"
+  "tornado-pick-one",
+  "lost-at-sea-3",
+  "myth-bees-water",
+  "jungle-crash-1",
+  "plane-fall-pick-one",
+  "jungle-crash-2",
+  "myth-earthquake-doorway",
+  "jungle-crash-3",
+  "run-from-which"
  ],
  "subjects": [
   "mariana-trench",
@@ -575,5 +583,5 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 6
+ "cycle_i": 14
 }

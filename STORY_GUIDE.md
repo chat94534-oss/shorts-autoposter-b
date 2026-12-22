@@ -3,7 +3,7 @@
 Every video is one entry in `topics.json` (a JSON array): the narration lines plus a shot plan. The renderer
 (`scene/`, three.js in Remotion, no GPU) turns it into a 1080x1920 Short with the recurring hero, word-by-word
 captions, a red countdown clock, an original tension bed and sound effects. `make_video.py` only picks entries that
-have `lines` and `shots`. Keep 20+ unused plans in the bank (3 post per day).
+have `lines` and `shots`. Keep 70+ unused plans in the bank (5 post per day, so two weeks; user's call, Dec 21).
 
 ## Top level
 - id (kebab), format, title, description, tags, keys (caption words shown in yellow), lines, shots
@@ -46,7 +46,9 @@ you (the hero, always "you"), buddy (a friend who makes the wrong move), ranger,
 
 ### acts
 Same as RB (at, expr, pose, talk, face, scale, prop, lift, grow) plus `sink` (0-1: how deep the character is in
-water, snow or sand; persistent). expr and pose lists are the same as RB.
+water, snow or sand; persistent). expr and pose lists are the same as RB, including `power` (braced charging
+stance) and `fist` (punch forward). `aura` (red purple blue gold green white pink; `""` clears it, persists) puts
+glowing flames around a body: use it sparingly, for an adrenaline beat or a "you made it" ending.
 
 ### cam
 Same as RB: wide drone medium close two ots low crane pull push top pov.
@@ -61,7 +63,13 @@ For two characters facing each other use `cam: "two"` or `"ots"`; `medium`/`clos
 
 ### fx
 RB's (shake flash zoom night rain snow redalert slowpush freeze) plus fire smoke quake wind waterrise underwater
-lightning dark heat cold.
+lightning dark heat cold, plus RB's sparkle (twinkles). Soft dust motes float in shots with no other particles.
+
+### Look (Dec 20 2026, same cinematic engine as RB)
+Rounded blocks, soft physically lit materials with a rim light, depth of field on the shot's subject, a little
+bloom, ACES grade, anime-style faces and layered outfits (the hero wears an open rust jacket over a tee). The
+channel keeps its own identity on top: Anton uppercase captions, the red countdown clock, the dark vignette and
+per-set moody skies. Close-ups frame the face mid-screen, under the clock.
 
 ## Check a plan locally without TTS
 `python make_video.py --no-upload --plan topics.json --id <id> --words w.json` (w.json = word timings:

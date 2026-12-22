@@ -14,7 +14,8 @@
   "myth-earthquake-doorway",
   "jungle-crash-3",
   "run-from-which",
-  "avalanche-1"
+  "avalanche-1",
+  "myth-car-lightning"
  ],
  "subjects": [
   "mariana-trench",
@@ -584,7 +585,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 15,
+ "cycle_i": 16,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -600,6 +601,7 @@
   "If An Earthquake Hits, Don't Run For The Doorway 🏚️",
   "Would You Survive A Plane Crash In The Jungle? (Part 3) 🛶",
   "Moose, Bear, Or Mountain Lion: Which One Do You Run From? 🫎",
-  "Would You Survive An Avalanche? (Part 1) 🏔️"
+  "Would You Survive An Avalanche? (Part 1) 🏔️",
+  "If Lightning Hits Your Car, The Tires Don't Save You ⚡"
  ]
 }

@@ -20,7 +20,8 @@
   "shelter-water-food",
   "avalanche-3",
   "myth-flood-road",
-  "thin-ice"
+  "thin-ice",
+  "deadliest-animal-pick"
  ],
  "subjects": [
   "mariana-trench",
@@ -590,7 +591,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 21,
+ "cycle_i": 22,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -612,6 +613,7 @@
   "Stranded In The Cold: Water, Food, Or Shelter First? 🏕️",
   "Would You Survive An Avalanche? (Part 3) ❄️",
   "If Water Covers The Road, Don't Drive Through It 🚗",
-  "Would You Survive Falling Through The Ice? 🧊"
+  "Would You Survive Falling Through The Ice? 🧊",
+  "Shark, Hippo, Or Crocodile: Which Kills The Most People? 🦛"
  ]
 }

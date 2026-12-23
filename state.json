@@ -22,7 +22,8 @@
   "myth-flood-road",
   "thin-ice",
   "deadliest-animal-pick",
-  "house-fire-3d"
+  "house-fire-3d",
+  "myth-quicksand"
  ],
  "subjects": [
   "mariana-trench",
@@ -592,7 +593,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 23,
+ "cycle_i": 24,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -616,6 +617,7 @@
   "If Water Covers The Road, Don't Drive Through It 🚗",
   "Would You Survive Falling Through The Ice? 🧊",
   "Shark, Hippo, Or Crocodile: Which Kills The Most People? 🦛",
-  "You Have 2 Minutes To Escape A House Fire 🔥"
+  "You Have 2 Minutes To Escape A House Fire 🔥",
+  "If You Step In Quicksand, You Won't Sink All The Way ⏳"
  ]
 }

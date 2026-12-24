@@ -25,7 +25,8 @@
   "house-fire-3d",
   "myth-quicksand",
   "sinking-car",
-  "fsa-wave-pick-one"
+  "fsa-wave-pick-one",
+  "tsunami-warning"
  ],
  "subjects": [
   "mariana-trench",
@@ -595,7 +596,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 26,
+ "cycle_i": 27,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -622,6 +623,7 @@
   "You Have 2 Minutes To Escape A House Fire 🔥",
   "If You Step In Quicksand, You Won't Sink All The Way ⏳",
   "Your Car Is Sinking. You Have About 60 Seconds 🚗",
-  "Giant Wave At The Beach: Run, Jump, Or Dive? Pick One 🌊"
+  "Giant Wave At The Beach: Run, Jump, Or Dive? Pick One 🌊",
+  "The Ocean Just Disappeared. Would You Survive? 🌊"
  ]
 }

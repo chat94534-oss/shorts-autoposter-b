@@ -23,7 +23,8 @@
   "thin-ice",
   "deadliest-animal-pick",
   "house-fire-3d",
-  "myth-quicksand"
+  "myth-quicksand",
+  "sinking-car"
  ],
  "subjects": [
   "mariana-trench",
@@ -593,7 +594,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 24,
+ "cycle_i": 25,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -618,6 +619,7 @@
   "Would You Survive Falling Through The Ice? 🧊",
   "Shark, Hippo, Or Crocodile: Which Kills The Most People? 🦛",
   "You Have 2 Minutes To Escape A House Fire 🔥",
-  "If You Step In Quicksand, You Won't Sink All The Way ⏳"
+  "If You Step In Quicksand, You Won't Sink All The Way ⏳",
+  "Your Car Is Sinking. You Have About 60 Seconds 🚗"
  ]
 }

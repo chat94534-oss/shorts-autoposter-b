@@ -27,7 +27,8 @@
   "sinking-car",
   "fsa-wave-pick-one",
   "tsunami-warning",
-  "myth-croc-zigzag"
+  "myth-croc-zigzag",
+  "choking-alone"
  ],
  "subjects": [
   "mariana-trench",
@@ -597,7 +598,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 28,
+ "cycle_i": 29,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -626,6 +627,7 @@
   "Your Car Is Sinking. You Have About 60 Seconds 🚗",
   "Giant Wave At The Beach: Run, Jump, Or Dive? Pick One 🌊",
   "The Ocean Just Disappeared. Would You Survive? 🌊",
-  "If A Crocodile Chases You, Don't Run In A Zigzag 🐊"
+  "If A Crocodile Chases You, Don't Run In A Zigzag 🐊",
+  "Would You Survive Choking When You're Home Alone? 🍔"
  ]
 }

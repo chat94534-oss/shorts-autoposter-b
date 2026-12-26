@@ -37,7 +37,8 @@
   "fsa-hurricane-2",
   "fsa-myth-swim-to-drowning",
   "fsa-cave-flood",
-  "fsa-cold-water-pick"
+  "fsa-cold-water-pick",
+  "fsa-hurricane-3"
  ],
  "subjects": [
   "mariana-trench",
@@ -607,7 +608,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 38,
+ "cycle_i": 39,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -646,6 +647,7 @@
   "Would You Survive A Hurricane? (Part 2) 🌀",
   "If Someone Is Drowning, Don't Swim Out To Them 🛟",
   "Would You Survive A Flooding Cave? 🕳️",
-  "Fell In Icy Water: Swim, Tread, Or Curl Up? Pick One 🧊"
+  "Fell In Icy Water: Swim, Tread, Or Curl Up? Pick One 🧊",
+  "Would You Survive A Hurricane? (Part 3) 🌀"
  ]
 }

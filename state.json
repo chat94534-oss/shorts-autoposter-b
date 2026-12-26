@@ -34,7 +34,8 @@
   "myth-alcohol-cold",
   "fsa-cold-water-shock",
   "fsa-sea-thirst-pick",
-  "fsa-hurricane-2"
+  "fsa-hurricane-2",
+  "fsa-myth-swim-to-drowning"
  ],
  "subjects": [
   "mariana-trench",
@@ -604,7 +605,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 35,
+ "cycle_i": 36,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -640,6 +641,7 @@
   "If You're Freezing, Don't Drink Alcohol To Warm Up 🥶",
   "Would You Survive Falling Into Freezing Water? 🧊",
   "Stranded At Sea: Seawater, Pee, Or Nothing? Pick One 🌊",
-  "Would You Survive A Hurricane? (Part 2) 🌀"
+  "Would You Survive A Hurricane? (Part 2) 🌀",
+  "If Someone Is Drowning, Don't Swim Out To Them 🛟"
  ]
 }

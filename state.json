@@ -41,7 +41,8 @@
   "fsa-hurricane-3",
   "fsa-myth-lightning-lie-flat",
   "fsa-overboard-ship",
-  "fsa-flash-flood-camp-pick"
+  "fsa-flash-flood-camp-pick",
+  "fsa-out-of-air"
  ],
  "subjects": [
   "mariana-trench",
@@ -611,7 +612,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 42,
+ "cycle_i": 43,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -654,6 +655,7 @@
   "Would You Survive A Hurricane? (Part 3) 🌀",
   "If Lightning Is Close, Don't Lie Flat On The Ground ⚡",
   "Would You Survive Falling Off A Cruise Ship? 🚢",
-  "Flash Flood At Camp: Tree, Car, Or Uphill? Pick One 🌧️"
+  "Flash Flood At Camp: Tree, Car, Or Uphill? Pick One 🌧️",
+  "Would You Survive Running Out Of Air Underwater? 🤿"
  ]
 }

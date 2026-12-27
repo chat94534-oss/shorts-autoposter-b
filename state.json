@@ -38,7 +38,8 @@
   "fsa-myth-swim-to-drowning",
   "fsa-cave-flood",
   "fsa-cold-water-pick",
-  "fsa-hurricane-3"
+  "fsa-hurricane-3",
+  "fsa-myth-lightning-lie-flat"
  ],
  "subjects": [
   "mariana-trench",
@@ -608,7 +609,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 39,
+ "cycle_i": 40,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -648,6 +649,7 @@
   "If Someone Is Drowning, Don't Swim Out To Them 🛟",
   "Would You Survive A Flooding Cave? 🕳️",
   "Fell In Icy Water: Swim, Tread, Or Curl Up? Pick One 🧊",
-  "Would You Survive A Hurricane? (Part 3) 🌀"
+  "Would You Survive A Hurricane? (Part 3) 🌀",
+  "If Lightning Is Close, Don't Lie Flat On The Ground ⚡"
  ]
 }

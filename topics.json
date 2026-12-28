@@ -11238,5 +11238,10082 @@
     }
    }
   ]
+ },
+ {
+  "id": "fsd-quake-garage-1",
+  "format": "scenario",
+  "verdict": "depends",
+  "series": "fsd-quake-garage",
+  "part": 1,
+  "title": "Would You Survive An Earthquake In A Parking Garage? (Part 1) 🏗️",
+  "description": "Part 1 of 3. A quake hits while you're parked underground. The ceiling comes down, and the dust is only the first problem.",
+  "tags": [
+   "earthquake",
+   "parking garage",
+   "series",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "quake",
+   "car",
+   "dust",
+   "match",
+   "pipe"
+  ],
+  "lines": [
+   "You're parked three floors underground when the earthquake hits.",
+   "The ceiling cracks, and concrete starts falling.",
+   "Your buddy jumps out and runs for the ramp.",
+   "Running through falling concrete is how people get hit.",
+   "Stay in the car, below the windows, and cover your head.",
+   "The shaking stops. The exit is buried.",
+   "The air is thick with dust.",
+   "Breathe through your shirt. Concrete dust shreds your lungs.",
+   "Your buddy pulls out a lighter to see.",
+   "Don't. Broken gas lines leak into garages, and one spark can ignite it.",
+   "Use your phone light instead.",
+   "Then you hear your buddy groan.",
+   "A slab has his leg pinned to the floor."
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c"
+     }
+    ],
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "fx": [
+     "dark",
+     "quake",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "QUAKE",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "low",
+    "props": [
+     {
+      "name": "crack",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "dark",
+     "quake",
+     "shake",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "CRACK",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "r",
+      "expr": "shocked",
+      "pose": "run"
+     }
+    },
+    "fx": [
+     "dark",
+     "quake"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "FALLING CONCRETE",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "worried",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "dark",
+     "quake",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "COVER",
+      "color": "#ffd21f",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "wide",
+    "props": [
+     {
+      "name": "boulder",
+      "at": "door"
+     }
+    ],
+    "fx": [
+     "dark",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "BURIED",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "dark",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "DUST",
+      "color": "#ffffff",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "dark",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "SHIRT",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "r",
+      "expr": "nervous",
+      "pose": "hold",
+      "prop": "match"
+     }
+    },
+    "fx": [
+     "dark",
+     "smoke"
+    ]
+   },
+   {
+    "line": 9,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "GAS + SPARK",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "proud",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "fx": [
+     "dark",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "PHONE",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "dark",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "GROAN",
+      "color": "#ffffff",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 12,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "r",
+      "expr": "shocked",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "dark",
+     "smoke",
+     "redalert",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "PART 2",
+      "color": "#ffd21f",
+      "w": 7
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-quake-garage-2",
+  "format": "scenario",
+  "verdict": "depends",
+  "series": "fsd-quake-garage",
+  "part": 2,
+  "title": "Would You Survive Being Pinned Under Concrete? (Part 2) 🏗️",
+  "description": "Part 2 of 3. Your buddy is pinned under concrete and the exit is buried. Shouting for help is the wrong move, and then the water starts.",
+  "tags": [
+   "earthquake",
+   "trapped",
+   "series",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "pinned",
+   "slab",
+   "tap",
+   "shout",
+   "water"
+  ],
+  "lines": [
+   "Your buddy's leg is pinned, and he begs you to lift the slab.",
+   "Don't. Freeing a limb crushed for hours can stop the heart.",
+   "Toxins build up and rush out all at once.",
+   "Rescuers give fluids first. Leave it to them.",
+   "Keep him still and talking.",
+   "Now let them know you're here.",
+   "Your instinct is to scream for help.",
+   "Shouting wastes air and fills your lungs with dust.",
+   "Tap on a pipe or wall instead. Three taps, then wait.",
+   "Rescuers listen for exactly that.",
+   "Hours pass. Then you hear tapping back.",
+   "But you hear something else too.",
+   "A broken pipe is pouring water, and the floor is filling up."
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "r",
+      "expr": "cry",
+      "pose": "lie"
+     }
+    },
+    "props": [
+     {
+      "name": "boulder",
+      "at": "l"
+     }
+    ],
+    "fx": [
+     "dark",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "PINNED",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "CRUSH SYNDROME",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "TOXINS RUSH OUT",
+    "stickers": [
+     {
+      "text": "TOXINS",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "city",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "WAIT",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "crouch",
+      "talk": true
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "TALK",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "dark"
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "arms_up",
+      "talk": true
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "HELP!",
+      "color": "#ffffff",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "SHOUTING = DUST",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "city",
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "fist",
+      "prop": "shovel"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "TAP x3",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "3 TAPS|THEN WAIT",
+    "stickers": [
+     {
+      "text": "LISTEN",
+      "color": "#3ddc84",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "awe",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "TAP TAP",
+      "color": "#3ddc84",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "dark",
+     "slowpush"
+    ]
+   },
+   {
+    "line": 12,
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared",
+      "sink": 0.3
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "worried",
+      "pose": "lie",
+      "sink": 0.3
+     }
+    },
+    "fx": [
+     "dark",
+     "waterrise",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "PART 3",
+      "color": "#ffd21f",
+      "w": 11
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-quake-garage-3",
+  "format": "scenario",
+  "verdict": "survive",
+  "series": "fsd-quake-garage",
+  "part": 3,
+  "title": "Would You Survive Until Rescuers Dig You Out? (Part 3) 🏗️",
+  "description": "Part 3 of 3. Water is filling the collapsed garage and your buddy can't move. Here's how you both make it out.",
+  "tags": [
+   "earthquake",
+   "rescue",
+   "series",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "water",
+   "head",
+   "high",
+   "whistle",
+   "rescuers"
+  ],
+  "lines": [
+   "A broken pipe is flooding the garage, and your buddy can't move.",
+   "The water is at his chest.",
+   "Keep his head up on a jacket or a bag.",
+   "Then climb onto the car roof.",
+   "Stay away from wires. The water could be live.",
+   "Keep tapping so rescuers know where you are.",
+   "Got a whistle? Blow it. It carries farther than a voice.",
+   "The tapping gets louder. Then a drill.",
+   "Light breaks through the rubble.",
+   "The team lifts the slab, but only after the medic starts a drip.",
+   "Your buddy keeps his leg. You both walk out by dawn.",
+   "So, would you have pulled the slab off?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "worried",
+      "pose": "crouch"
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "sleepy",
+      "pose": "lie",
+      "sink": 0.5
+     }
+    },
+    "fx": [
+     "dark",
+     "waterrise"
+    ],
+    "stickers": [
+     {
+      "text": "FLOODING",
+      "color": "#4ab8ff",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "r",
+      "expr": "worried",
+      "pose": "lie",
+      "sink": 0.7
+     }
+    },
+    "fx": [
+     "dark",
+     "waterrise"
+    ],
+    "stickers": [
+     {
+      "text": "CHEST",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "r",
+      "expr": "angry",
+      "pose": "hold",
+      "prop": "backpack"
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "dark",
+     "waterrise"
+    ],
+    "stickers": [
+     {
+      "text": "HEAD UP",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "proud",
+      "pose": "crouch",
+      "lift": 2
+     }
+    },
+    "fx": [
+     "dark",
+     "waterrise"
+    ],
+    "stickers": [
+     {
+      "text": "ROOF",
+      "color": "#3ddc84",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "LIVE WATER?",
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "suspicious",
+      "pose": "fist",
+      "prop": "shovel",
+      "lift": 2
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "TAP",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "angry",
+      "pose": "hold",
+      "prop": "whistle",
+      "lift": 2
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "WHISTLE",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "w": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "WHISTLE > VOICE",
+    "stickers": [
+     {
+      "text": "VOICE",
+      "color": "#ffd21f",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "city",
+    "cam": "wide",
+    "fx": [
+     "dark",
+     "shake",
+     "smoke"
+    ],
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "awe",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "DRILL",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "drone",
+    "fx": [
+     "flash",
+     "sparkle"
+    ],
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "awe",
+      "pose": "arms_up"
+     }
+    },
+    "stickers": [
+     {
+      "text": "LIGHT",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "two",
+    "on": "medic",
+    "with": "buddy",
+    "acts": {
+     "medic": {
+      "at": "c",
+      "expr": "neutral",
+      "pose": "hold",
+      "prop": "bottle"
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "sparkle"
+    ],
+    "stickers": [
+     {
+      "text": "DRIP",
+      "color": "#4ab8ff",
+      "w": 12
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "proud",
+      "pose": "walk"
+     },
+     "buddy": {
+      "at": "c",
+      "expr": "smile",
+      "pose": "walk",
+      "sink": 0
+     }
+    },
+    "fx": [
+     "sparkle"
+    ],
+    "stickers": [
+     {
+      "text": "SAFE",
+      "color": "#3ddc84",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true,
+      "lift": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-polar-bear-stalking",
+  "format": "scenario",
+  "verdict": "depends",
+  "title": "A Polar Bear Is Following You Across The Ice. Would You Survive? 🐻‍❄️",
+  "description": "Polar bears are one of the few animals that will hunt a human. Running is the worst thing you can do.",
+  "tags": [
+   "polar bear",
+   "arctic",
+   "bear attack",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "following",
+   "run",
+   "together",
+   "loud",
+   "face"
+  ],
+  "lines": [
+   "A polar bear has followed you across the ice for ten minutes.",
+   "That's not curiosity. Polar bears stalk people like prey.",
+   "Your buddy wants to run for the cabin.",
+   "A polar bear can sprint about twenty-five miles an hour. You can't.",
+   "Running tells it you're food.",
+   "Stand together, so you look like one big animal.",
+   "Wave your arms. Shout. Bang anything metal.",
+   "If you have a flare, fire it at the snow in front of it.",
+   "Back toward the cabin slowly. Never turn your back.",
+   "If it charges anyway, don't play dead. That never works on a polar bear.",
+   "Fight. Aim for the face and nose.",
+   "Would you have run?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "lake",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "bear",
+      "at": "far_r"
+     }
+    ],
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "idle"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "nervous",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "snow",
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "10 MIN",
+      "color": "#ff4a3a",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "snow"
+    ],
+    "stickers": [
+     {
+      "text": "PREY",
+      "color": "#ff4a3a",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "run"
+     }
+    },
+    "fx": [
+     "snow"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "POLAR BEAR|25 MPH",
+    "stickers": [
+     {
+      "text": "25 MPH",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "lake",
+    "cam": "low",
+    "props": [
+     {
+      "name": "bear",
+      "at": "far_r",
+      "to": "c"
+     }
+    ],
+    "fx": [
+     "snow",
+     "shake"
+    ],
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "stickers": [
+     {
+      "text": "FOOD",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "power"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "power"
+     }
+    },
+    "fx": [
+     "snow"
+    ],
+    "stickers": [
+     {
+      "text": "TOGETHER",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "arms_up",
+      "talk": true
+     }
+    },
+    "fx": [
+     "snow",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "LOUD",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "hold",
+      "prop": "flare"
+     }
+    },
+    "fx": [
+     "flash",
+     "snow"
+    ],
+    "stickers": [
+     {
+      "text": "FLARE",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "walk"
+     },
+     "buddy": {
+      "at": "shore",
+      "expr": "worried",
+      "pose": "walk"
+     }
+    },
+    "props": [
+     {
+      "name": "bear",
+      "at": "far_r"
+     }
+    ],
+    "fx": [
+     "snow",
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "SLOWLY",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "DON'T PLAY DEAD",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "lake",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "fist"
+     }
+    },
+    "fx": [
+     "snow",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "FACE",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "snow"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-cave-light-dies",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Your Only Light Dies Deep In A Cave. Would You Survive? 🔦",
+  "description": "In total darkness, the instinct is to feel your way out. That is how people fall into pits.",
+  "tags": [
+   "cave",
+   "caving",
+   "darkness",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "dark",
+   "stop",
+   "three",
+   "warm",
+   "wait"
+  ],
+  "lines": [
+   "Your flashlight dies, a mile inside a cave.",
+   "It's darker than night. You can't see your own hand.",
+   "Your buddy starts feeling his way along the wall.",
+   "That's how people fall into pits and get wedged in cracks.",
+   "Stop moving. Sit down right where you are.",
+   "Use your phone light only to check for another light, then shut it off.",
+   "Caves stay cold, about fifty degrees, all year.",
+   "Sit on your pack, out of the wet, and huddle for warmth.",
+   "Then wait.",
+   "This is why cavers tell someone when they'll be back.",
+   "And why they carry three lights each.",
+   "So, would you have tried to find the way out?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "cave",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "hold",
+      "prop": "flashlight"
+     }
+    },
+    "fx": [
+     "dark",
+     "flash"
+    ],
+    "stickers": [
+     {
+      "text": "1 MILE",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "DARK",
+      "color": "#ffffff",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "ledge",
+      "expr": "nervous",
+      "pose": "sneak"
+     }
+    },
+    "fx": [
+     "dark"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "PITS + CRACKS",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "cave",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "sit"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "STOP",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "nervous",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "PHONE",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "CAVES = 50°F",
+    "stickers": [
+     {
+      "text": "50°F",
+      "color": "#4ab8ff",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "cave",
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "hug"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "hug"
+     }
+    },
+    "fx": [
+     "dark",
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "HUDDLE",
+      "color": "#3ddc84",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "sit"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "WAIT",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "sit"
+     }
+    },
+    "fx": [
+     "dark"
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "3 LIGHTS EACH",
+    "stickers": [
+     {
+      "text": "3",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "cave",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "dark"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-wildfire-car",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "A Wildfire Blocks The Only Road Out. Would You Survive? 🔥",
+  "description": "Trapped in your car with fire on both sides, your instinct is to get out and run. Firefighters say stay in.",
+  "tags": [
+   "wildfire",
+   "fire",
+   "driving",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "run",
+   "car",
+   "clearing",
+   "vents",
+   "floor"
+  ],
+  "lines": [
+   "The only road out is blocked by fire, and it's moving toward you.",
+   "Your buddy wants to ditch the car and run.",
+   "On foot, the heat can kill you before the flames even reach you.",
+   "Stay in the car. It's a shield.",
+   "Pull over where there's little to burn, away from trees.",
+   "Keep the engine running and the windows up.",
+   "Close the vents and turn the air to recirculate.",
+   "Get down on the floor and cover yourself with a coat or a blanket.",
+   "It will get hot, smoky and loud.",
+   "Stay put.",
+   "Gas tanks rarely explode, and the fire front passes in minutes.",
+   "Would you have stayed in?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "forest",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "fire",
+      "at": "far_l"
+     },
+     {
+      "name": "fire",
+      "at": "far_r"
+     },
+     {
+      "name": "car",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "smoke",
+     "heat",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "BLOCKED",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "two",
+    "on": "buddy",
+    "with": "you",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "run"
+     },
+     "you": {
+      "at": "r",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "smoke",
+     "heat"
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "RADIANT HEAT|KILLS FIRST",
+    "fx": [
+     "fire"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "forest",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "clearing",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "fx": [
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "STAY",
+      "color": "#3ddc84",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "drone",
+    "props": [
+     {
+      "name": "car",
+      "at": "clearing"
+     },
+     {
+      "name": "fire",
+      "at": "far_l"
+     }
+    ],
+    "fx": [
+     "smoke",
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "CLEARING",
+      "color": "#ffd21f",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "clearing",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "ENGINE",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "clearing",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "fx": [
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "VENTS",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "top",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "clearing",
+      "expr": "worried",
+      "pose": "lie",
+      "prop": "backpack"
+     }
+    },
+    "fx": [
+     "smoke",
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "FLOOR",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "wide",
+    "props": [
+     {
+      "name": "fire",
+      "at": "clearing",
+      "to": "far_r"
+     }
+    ],
+    "fx": [
+     "fire",
+     "smoke",
+     "heat",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "STAY",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "close",
+    "fx": [
+     "fire",
+     "smoke",
+     "heat",
+     "shake"
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "FIRE FRONT|= MINUTES",
+    "stickers": [
+     {
+      "text": "MINUTES",
+      "color": "#3ddc84",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "clearing",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "smoke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-crowd-crush",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "The Crowd Is Crushing You At A Concert. Would You Survive? 🎤",
+  "description": "In a crowd crush, people don't trample each other: they suffocate standing up. Your arms are the difference.",
+  "tags": [
+   "crowd crush",
+   "concert",
+   "festival",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "crush",
+   "arms",
+   "chest",
+   "diagonal",
+   "feet"
+  ],
+  "lines": [
+   "The crowd surges forward, and suddenly you can't move.",
+   "In a crush, most people die standing up.",
+   "The pressure stops their chest from moving.",
+   "Your buddy shoves back hard.",
+   "Pushing only makes the wave stronger.",
+   "Raise your arms in front of your chest, like a boxer.",
+   "That keeps a little room to breathe.",
+   "Don't fight the surge. When it moves, move with it.",
+   "Each time it eases, step sideways, on a diagonal, toward the edge.",
+   "If you fall, get up fast.",
+   "If you can't, curl up on your side and protect your head.",
+   "Would you know which way to move?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "crowd": {
+     "mood": "shocked"
+    },
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "fx": [
+     "shake",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "SURGE",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "CRUSH = CAN'T BREATHE",
+    "stickers": [
+     {
+      "text": "CHEST",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "city",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "fist"
+     }
+    },
+    "crowd": {
+     "mood": "shocked"
+    },
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "PUSHING = BIGGER WAVE",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "fist"
+     }
+    },
+    "crowd": {
+     "mood": "shocked"
+    },
+    "stickers": [
+     {
+      "text": "ARMS",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "fist"
+     }
+    },
+    "crowd": {
+     "mood": "shocked"
+    },
+    "stickers": [
+     {
+      "text": "AIR",
+      "color": "#3ddc84",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "wide",
+    "crowd": {
+     "mood": "run"
+    },
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "walk"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "WITH IT",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "drone",
+    "crowd": {
+     "mood": "shocked"
+    },
+    "acts": {
+     "you": {
+      "at": "far_r",
+      "expr": "proud",
+      "pose": "walk"
+     }
+    },
+    "stickers": [
+     {
+      "text": "DIAGONAL",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_r",
+      "expr": "worried",
+      "pose": "crouch"
+     }
+    },
+    "crowd": {
+     "mood": "run"
+    },
+    "stickers": [
+     {
+      "text": "UP",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_r",
+      "expr": "worried",
+      "pose": "crouch"
+     }
+    },
+    "crowd": {
+     "mood": "run"
+    }
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_r",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-whole-house-headache",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Everyone In Your House Has A Headache. Would You Survive? 🏠",
+  "description": "A headache that hits the whole household at once, and fades when you leave, is a carbon monoxide warning.",
+  "tags": [
+   "carbon monoxide",
+   "home safety",
+   "poisoning",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "headache",
+   "everyone",
+   "outside",
+   "alarm",
+   "invisible"
+  ],
+  "lines": [
+   "You wake up with a headache. So does your buddy. So does the dog.",
+   "You both feel dizzy and sick, like the flu.",
+   "When everyone in a house gets sick at once, think carbon monoxide.",
+   "You can't see it, smell it or taste it.",
+   "It comes from furnaces, heaters and cars.",
+   "Your buddy says he'll open a window and lie down.",
+   "Lying down in that air could kill him.",
+   "Get everyone outside now, pets too.",
+   "Call nine one one from outside.",
+   "Don't go back in until firefighters say it's clear.",
+   "Hundreds of people die from it every year in the U.S. alone.",
+   "So, do you have a carbon monoxide alarm?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "bed",
+      "expr": "sleepy",
+      "pose": "sit"
+     },
+     "buddy": {
+      "at": "couch",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "HEADACHE",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "bed",
+      "expr": "dizzy",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "DIZZY",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "ALL SICK = CO?",
+    "stickers": [
+     {
+      "text": "CO",
+      "color": "#ff4a3a",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "INVISIBLE",
+      "color": "#ffffff",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "FURNACE HEATER CAR",
+    "stickers": [
+     {
+      "text": "FUEL",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "room",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "window",
+      "expr": "sleepy",
+      "pose": "lie",
+      "talk": true
+     }
+    }
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "window",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "city",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "angry",
+      "pose": "run"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "dizzy",
+      "pose": "walk"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "OUT",
+      "color": "#3ddc84",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "stickers": [
+     {
+      "text": "911",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "ranger",
+    "acts": {
+     "ranger": {
+      "at": "door",
+      "expr": "neutral",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "WAIT",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "HUNDREDS DIE|EVERY YEAR",
+    "stickers": [
+     {
+      "text": "HUNDREDS",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-sneaker-wave",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "A Sneaker Wave Just Dragged You Off The Rocks. Would You Survive? 🌊",
+  "description": "Sneaker waves come out of a calm sea, far bigger than the waves before them. Fighting the pull is what drowns people.",
+  "tags": [
+   "sneaker wave",
+   "ocean",
+   "beach",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "back",
+   "fight",
+   "float",
+   "parallel",
+   "log"
+  ],
+  "lines": [
+   "You're on the rocks by the ocean, and a huge wave comes out of nowhere.",
+   "It's a sneaker wave, far bigger than the ones before it.",
+   "It drags you straight into the water.",
+   "Your buddy jumps in to save you.",
+   "Rescuers often drown this way.",
+   "He should throw something that floats.",
+   "Don't fight the pull. You'll burn out in minutes.",
+   "Float on your back and catch your breath.",
+   "Then swim along the shore, not toward it, until the pull lets go.",
+   "Watch out for logs. Waves roll them, and they crush people.",
+   "And next time, never turn your back on the ocean.",
+   "Would you have jumped in after your friend?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "ocean",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "props": [
+     {
+      "name": "wave",
+      "at": "deep",
+      "to": "c"
+     }
+    ],
+    "fx": [
+     "wind",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "WAVE",
+      "color": "#ff4a3a",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "SNEAKER WAVE",
+    "stickers": [
+     {
+      "text": "BIGGER",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "ocean",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared",
+      "sink": 0.8
+     }
+    },
+    "fx": [
+     "underwater",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "DRAGGED",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "boat",
+      "expr": "shocked",
+      "pose": "jump"
+     }
+    },
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "THROW DON'T GO",
+    "stickers": [
+     {
+      "text": "THROW",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 6,
+    "set": "ocean",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "power",
+      "sink": 0.8
+     }
+    },
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "top",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "sleepy",
+      "pose": "lie",
+      "sink": 0.4
+     }
+    },
+    "stickers": [
+     {
+      "text": "FLOAT",
+      "color": "#3ddc84",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "wide",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far",
+      "expr": "angry",
+      "pose": "run",
+      "sink": 0.6
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "SIDEWAYS",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "low",
+    "props": [
+     {
+      "name": "log",
+      "at": "deep",
+      "to": "c"
+     }
+    ],
+    "acts": {
+     "you": {
+      "at": "far",
+      "expr": "shocked",
+      "pose": "scared",
+      "sink": 0.6
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "LOGS",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "NEVER TURN YOUR|BACK ON THE OCEAN",
+    "stickers": [
+     {
+      "text": "NEVER",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "ocean",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true,
+      "sink": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-tire-blowout",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Your Front Tire Just Blew Out At 70 MPH. Would You Survive? 🚗",
+  "description": "A blowout at highway speed yanks the car sideways. Slamming the brakes is what makes it roll.",
+  "tags": [
+   "tire blowout",
+   "driving",
+   "highway",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "blowout",
+   "brakes",
+   "straight",
+   "gas",
+   "shoulder"
+  ],
+  "lines": [
+   "Bang. Your front tire just blew out at seventy miles an hour.",
+   "The car jerks hard to one side.",
+   "Your buddy's instinct, behind the wheel, is to slam the brakes.",
+   "Hard braking on a blown tire can spin the car or roll it.",
+   "Grip the wheel with both hands and keep it straight.",
+   "Hold the gas steady, or even press a little for a second.",
+   "That keeps the car from pulling toward the bad tire.",
+   "Then ease off and let the car slow on its own.",
+   "Under thirty, brake gently and steer to the shoulder.",
+   "Hazards on.",
+   "Everyone out, away from traffic.",
+   "So, would you have hit the brakes?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "shake",
+     "flash",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "BANG",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "shocked",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "JERK",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "car",
+      "expr": "shocked",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "HARD BRAKE = ROLL",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "angry",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "STRAIGHT",
+      "color": "#ffd21f",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "stickers": [
+     {
+      "text": "GAS",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "KEEP MOMENTUM",
+    "stickers": [
+     {
+      "text": "FORWARD",
+      "color": "#3ddc84",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c",
+      "to": "far_r"
+     }
+    ],
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "COAST",
+      "color": "#ffd21f",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "UNDER 30 MPH|THEN BRAKE",
+    "stickers": [
+     {
+      "text": "30",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "city",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "proud",
+      "pose": "walk"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "walk"
+     }
+    },
+    "props": [
+     {
+      "name": "car",
+      "at": "far_r"
+     }
+    ],
+    "fx": [
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "OUT",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "close",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "proud",
+      "pose": "walk"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "walk"
+     }
+    },
+    "fx": [
+     "redalert"
+    ],
+    "on": "you"
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-bleeding-out",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Your Buddy Is Bleeding Badly From His Leg. You Have 5 Minutes 🩸",
+  "description": "Severe bleeding can kill in about five minutes, often before an ambulance arrives. Your hands are the first tool.",
+  "tags": [
+   "bleeding",
+   "first aid",
+   "tourniquet",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "five",
+   "pressure",
+   "pack",
+   "tourniquet",
+   "time"
+  ],
+  "lines": [
+   "Your buddy's leg is bleeding hard, and it's spurting.",
+   "Bleeding like that can kill in about five minutes.",
+   "Ambulances often take longer than that to arrive.",
+   "Call nine one one, or tell someone else to.",
+   "Press on the wound with both hands. Lean your weight into it.",
+   "If it's deep, stuff cloth into the wound and keep pressing.",
+   "Still pouring? Use a tourniquet.",
+   "Tie it two or three inches above the wound, not on a joint.",
+   "Twist it until the bleeding stops. It will hurt. That's normal.",
+   "Write down the time you tied it.",
+   "Don't loosen it. Let the hospital do that.",
+   "Would you know where to tie it?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "forest",
+    "cam": "wide",
+    "acts": {
+     "buddy": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "lie"
+     },
+     "you": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "fx": [
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "BLEEDING",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "5 MINUTES",
+    "stickers": [
+     {
+      "text": "5 MIN",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "AMBULANCE > 5 MIN",
+    "stickers": [
+     {
+      "text": "LONGER",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "stickers": [
+     {
+      "text": "911",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "crouch"
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "cry",
+      "pose": "lie"
+     }
+    },
+    "stickers": [
+     {
+      "text": "PRESS",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "PACK",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "rope"
+     }
+    },
+    "stickers": [
+     {
+      "text": "TOURNIQUET",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "2-3 INCHES ABOVE|NOT ON A JOINT",
+    "stickers": [
+     {
+      "text": "ABOVE",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "fist"
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "TIGHT",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "hold",
+      "prop": "clipboard"
+     }
+    },
+    "stickers": [
+     {
+      "text": "TIME",
+      "color": "#ffd21f",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "wide",
+    "on": "medic",
+    "acts": {
+     "medic": {
+      "at": "far_l",
+      "expr": "neutral",
+      "pose": "run"
+     }
+    },
+    "stickers": [
+     {
+      "text": "HOSPITAL",
+      "color": "#3ddc84",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-anaphylaxis-sting",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Your Throat Is Closing After A Sting. Would You Survive? 💉",
+  "description": "A severe allergic reaction can close your airway in minutes. How to use an epinephrine pen, and the move that can stop the heart.",
+  "tags": [
+   "anaphylaxis",
+   "allergy",
+   "first aid",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "throat",
+   "epinephrine",
+   "thigh",
+   "lie",
+   "second"
+  ],
+  "lines": [
+   "You got stung. Now your throat is tight and your lips are swelling.",
+   "That's anaphylaxis. It can close your airway in minutes.",
+   "Your buddy says to wait and see if it passes.",
+   "Waiting is the mistake. Use the epinephrine pen now.",
+   "Jab it into your outer thigh. It works through jeans.",
+   "Hold it there for three seconds.",
+   "Call nine one one, even if you feel better.",
+   "Lie down and raise your legs.",
+   "Don't stand up suddenly. It can crash your blood pressure.",
+   "If you can't breathe lying down, sit up instead.",
+   "No better after five to fifteen minutes? Use a second pen.",
+   "Do you know where your friends keep theirs?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "forest",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "fx": [
+     "slowpush",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "THROAT",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "ANAPHYLAXIS|MINUTES",
+    "stickers": [
+     {
+      "text": "MINUTES",
+      "color": "#ff4a3a",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "forest",
+    "cam": "two",
+    "on": "buddy",
+    "with": "you",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "bored",
+      "pose": "shrug",
+      "talk": true
+     },
+     "you": {
+      "at": "r",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "DON'T WAIT",
+    "stickers": [
+     {
+      "text": "NOW",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "r",
+      "expr": "angry",
+      "pose": "fist"
+     }
+    },
+    "fx": [
+     "flash"
+    ],
+    "stickers": [
+     {
+      "text": "THIGH",
+      "color": "#ffd21f",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "HOLD 3 SECONDS",
+    "stickers": [
+     {
+      "text": "3 SEC",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "forest",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "r",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "stickers": [
+     {
+      "text": "911",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "top",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "sleepy",
+      "pose": "lie",
+      "prop": ""
+     }
+    },
+    "stickers": [
+     {
+      "text": "LEGS UP",
+      "color": "#3ddc84",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "DON'T STAND UP",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "forest",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "SIT UP",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "5-15 MIN = 2ND DOSE",
+    "stickers": [
+     {
+      "text": "2ND",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-power-line-car",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "A Power Line Just Fell On Your Car. Would You Survive? ⚡",
+  "description": "A live wire on your car can turn the ground around it deadly. Stepping out is the instinct that kills people.",
+  "tags": [
+   "power line",
+   "electricity",
+   "driving",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "stay",
+   "ground",
+   "jump",
+   "feet",
+   "shuffle"
+  ],
+  "lines": [
+   "You hit a pole, and a power line falls on your car.",
+   "Your buddy opens his door.",
+   "Touching the car and the ground at once sends the power through him.",
+   "Stay inside. The car is the safest place.",
+   "Call nine one one. Wave people back thirty-five feet.",
+   "The ground around the car can be live too.",
+   "Only get out if the car catches fire.",
+   "Jump clear, so you never touch the car and ground together.",
+   "Land with your feet together.",
+   "Shuffle away with tiny steps. Keep your feet touching.",
+   "A big step lets current flow up one leg and down the other.",
+   "So, would you have stepped out?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "lightning",
+     "shake",
+     "flash"
+    ],
+    "stickers": [
+     {
+      "text": "LIVE WIRE",
+      "color": "#ff4a3a",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "car",
+      "expr": "nervous",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "lightning"
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "CAR + GROUND = SHOCK",
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "angry",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "STAY",
+      "color": "#3ddc84",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "35 FT",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "LIVE GROUND",
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "GROUND",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "fire",
+      "at": "l"
+     }
+    ],
+    "fx": [
+     "fire",
+     "smoke"
+    ],
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "stickers": [
+     {
+      "text": "FIRE",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "r",
+      "expr": "angry",
+      "pose": "jump"
+     }
+    },
+    "fx": [
+     "smoke",
+     "flash"
+    ],
+    "stickers": [
+     {
+      "text": "JUMP",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "r",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "FEET",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "wide",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_r",
+      "expr": "worried",
+      "pose": "walk"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "SHUFFLE",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "NO BIG STEPS",
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_r",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-stroke-signs",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Your Buddy's Face Just Drooped. You Have Minutes ⏱️",
+  "description": "One side of his face sags and his words slur. Every minute of a stroke kills almost two million brain cells.",
+  "tags": [
+   "stroke",
+   "first aid",
+   "health",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "face",
+   "arm",
+   "speech",
+   "time",
+   "aspirin"
+  ],
+  "lines": [
+   "You're talking with your buddy, and half of his face suddenly droops.",
+   "His words come out slurred.",
+   "He says he's just tired and wants to lie down.",
+   "This could be a stroke. Use the word fast.",
+   "Face. Ask him to smile. Does one side sag?",
+   "Arms. Ask him to raise both. Does one drift down?",
+   "Speech. Is it slurred or strange?",
+   "Time. Call nine one one right now.",
+   "Every minute, a stroke kills almost two million brain cells.",
+   "Note the time it started. Doctors need it.",
+   "Don't give him food, water, or aspirin. Some strokes are bleeds.",
+   "Would you have let him sleep it off?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "smile",
+      "pose": "sit",
+      "talk": true
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "sit"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "DROOP",
+      "color": "#ff4a3a",
+      "w": 11
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "dizzy",
+      "pose": "sit",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "SLURRED",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "sleepy",
+      "pose": "lie",
+      "talk": true
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "F.A.S.T.",
+    "stickers": [
+     {
+      "text": "FAST",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "room",
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "suspicious",
+      "pose": "point"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "dizzy",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "FACE",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "arms_up"
+     }
+    },
+    "stickers": [
+     {
+      "text": "ARMS",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "dizzy",
+      "pose": "sit",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "SPEECH",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "angry",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "stickers": [
+     {
+      "text": "TIME",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "2 MILLION CELLS|PER MINUTE",
+    "stickers": [
+     {
+      "text": "2M",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "room",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "suspicious",
+      "pose": "hold",
+      "prop": "clock"
+     }
+    },
+    "stickers": [
+     {
+      "text": "TIME",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "NO FOOD WATER|OR ASPIRIN",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-paddleboard-offshore",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Wind Is Pushing Your Paddleboard Out To Sea. Would You Survive? 🏄",
+  "description": "Offshore wind can carry a paddleboarder away from the beach faster than they can paddle back. Leaving the board is the worst move.",
+  "tags": [
+   "paddleboard",
+   "ocean",
+   "wind",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "wind",
+   "board",
+   "lie",
+   "angle",
+   "whistle"
+  ],
+  "lines": [
+   "The wind is pushing your paddleboard away from the beach.",
+   "You paddle hard, and the shore keeps getting smaller.",
+   "Your buddy jumps off to swim back.",
+   "That's the mistake. The board is the best float you have.",
+   "Stay on it, or hold on to it.",
+   "Get low. Kneel or lie flat so the wind has less to push.",
+   "Lying down, you can paddle with your hands like a surfer.",
+   "Don't fight the wind head on.",
+   "Angle across it, toward any part of the shore.",
+   "Keep your leash on.",
+   "Blow a whistle, or call if your phone is in a waterproof pouch.",
+   "So, would you have jumped off and swum?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "ocean",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "wind",
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "WIND",
+      "color": "#ff4a3a",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "power"
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "SMALLER",
+      "color": "#ff4a3a",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "jump",
+      "sink": 0.8
+     }
+    },
+    "fx": [
+     "wind"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "THE BOARD FLOATS",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "ocean",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "STAY",
+      "color": "#3ddc84",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "LOW",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "top",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "HANDS",
+      "color": "#ffd21f",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "ANGLE ACROSS|THE WIND",
+    "stickers": [
+     {
+      "text": "ANGLE",
+      "color": "#ffd21f",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 9,
+    "set": "ocean",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "hold",
+      "prop": "rope"
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "LEASH",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "proud",
+      "pose": "hold",
+      "prop": "whistle"
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "WHISTLE",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "wind"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-subway-tracks",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "You Fell Onto The Subway Tracks. A Train Is Coming 🚇",
+  "description": "You have seconds, and one rail can kill you by itself. Where to go when you can't climb back up in time.",
+  "tags": [
+   "subway",
+   "train",
+   "city",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "third rail",
+   "climb",
+   "gap",
+   "end",
+   "wave"
+  ],
+  "lines": [
+   "You slip and fall onto the subway tracks. A train is coming.",
+   "Your buddy on the platform reaches down to pull you up.",
+   "Only if there's time. You could pull him down too.",
+   "Find the third rail. It's the one with a cover.",
+   "It carries hundreds of volts. Don't touch it.",
+   "No time to climb? Run away from the train, toward the far end.",
+   "Running away from the train gives the driver more room to stop.",
+   "Many stations have a gap under the platform edge.",
+   "Press yourself into it.",
+   "Wave so the driver sees you.",
+   "And never stand on the platform edge.",
+   "So, would you have tried to climb?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "fall"
+     }
+    },
+    "fx": [
+     "shake",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "TRAIN",
+      "color": "#ff4a3a",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "door",
+      "expr": "worried",
+      "pose": "arms_up",
+      "talk": true
+     }
+    }
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "PULLED DOWN TOO",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "3RD RAIL",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "HUNDREDS OF VOLTS",
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "city",
+    "cam": "wide",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "angry",
+      "pose": "run"
+     }
+    },
+    "fx": [
+     "redalert",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "RUN",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "FAR END = MORE TIME",
+    "stickers": [
+     {
+      "text": "TIME",
+      "color": "#3ddc84",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "city",
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "worried",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "GAP",
+      "color": "#3ddc84",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "worried",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "angry",
+      "pose": "arms_up"
+     }
+    },
+    "fx": [
+     "flash"
+    ],
+    "stickers": [
+     {
+      "text": "WAVE",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "STAY BEHIND|THE LINE",
+    "stickers": [
+     {
+      "text": "LINE",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "far_l",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-wolves-camp",
+  "format": "scenario",
+  "verdict": "survive",
+  "title": "Wolves Are Circling Your Campsite. Would You Survive? 🐺",
+  "description": "Wild wolf attacks on people are very rare, but when wolves get bold, the wrong move invites one.",
+  "tags": [
+   "wolves",
+   "camping",
+   "wildlife",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "circling",
+   "run",
+   "together",
+   "fire",
+   "throw"
+  ],
+  "lines": [
+   "It's night, and three wolves are circling your campsite.",
+   "Attacks on people are very rare.",
+   "But these wolves aren't leaving.",
+   "Your buddy runs for the car, fifty yards away.",
+   "Running makes you look like prey, and wolves chase.",
+   "Stand up tall and stay together. Shoulder to shoulder.",
+   "Keep the fire between you and them.",
+   "Yell. Bang pots. Throw rocks or sticks right at them.",
+   "Don't turn your back. Back toward the car slowly, facing them.",
+   "If one comes at you, fight. Use a stick, a rock, anything.",
+   "Wolves that meet a fight usually give up.",
+   "So, would you have run for the car?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "forest",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "fire",
+      "at": "clearing"
+     }
+    ],
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "idle"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "nervous",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "night"
+    ],
+    "stickers": [
+     {
+      "text": "3",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "ATTACKS ARE RARE",
+    "stickers": [
+     {
+      "text": "RARE",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "forest",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "run"
+     }
+    },
+    "fx": [
+     "night"
+    ]
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "RUNNING = PREY",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "forest",
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "power"
+     },
+     "buddy": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "power"
+     }
+    },
+    "fx": [
+     "night"
+    ],
+    "stickers": [
+     {
+      "text": "TOGETHER",
+      "color": "#3ddc84",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "proud",
+      "pose": "idle"
+     }
+    },
+    "props": [
+     {
+      "name": "fire",
+      "at": "clearing"
+     }
+    ],
+    "fx": [
+     "night",
+     "embers"
+    ],
+    "stickers": [
+     {
+      "text": "FIRE",
+      "color": "#ff9f1c",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "angry",
+      "pose": "fist",
+      "talk": true
+     }
+    },
+    "fx": [
+     "night",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "THROW",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "gully",
+      "expr": "worried",
+      "pose": "walk"
+     },
+     "buddy": {
+      "at": "far_l",
+      "expr": "worried",
+      "pose": "walk"
+     }
+    },
+    "fx": [
+     "night",
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "SLOWLY",
+      "color": "#ffd21f",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "gully",
+      "expr": "angry",
+      "pose": "fist",
+      "prop": "broom"
+     }
+    },
+    "fx": [
+     "night",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "FIGHT",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "FIGHT BACK WORKS",
+    "stickers": [
+     {
+      "text": "GIVE UP",
+      "color": "#3ddc84",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "gully",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "night"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-jellyfish-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Jellyfish Sting: Pee On It, Rinse It, Or Vinegar? Pick One 🪼",
+  "description": "A jellyfish wraps around your leg. The famous fix does nothing, and the obvious one makes it worse.",
+  "tags": [
+   "jellyfish",
+   "sting",
+   "beach",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "pee",
+   "fresh water",
+   "vinegar",
+   "hot",
+   "tentacles"
+  ],
+  "lines": [
+   "A jellyfish just stung your leg. Pee on it, rinse it, or pour on vinegar?",
+   "Tiny stingers are still stuck in your skin, waiting to fire.",
+   "Your buddy offers to pee on it.",
+   "Number three.",
+   "Pee doesn't help, and it can make more stingers fire.",
+   "Number two. Rinse with a bottle of fresh water.",
+   "Fresh water can set off the stingers still in your skin.",
+   "Number one. Vinegar.",
+   "For many stinging jellyfish, it stops the stingers from firing.",
+   "Then lift off any tentacles with a card or tweezers, not your fingers.",
+   "Soak it in hot water you can stand for the pain.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "ocean",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared",
+      "sink": 0.4
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "PEE",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 12,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "VINEGAR",
+      "color": "#3ddc84",
+      "w": 14
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "STINGERS STILL|IN YOUR SKIN",
+    "stickers": [
+     {
+      "text": "STINGERS",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "ocean",
+    "cam": "two",
+    "on": "buddy",
+    "with": "you",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "grin",
+      "pose": "point",
+      "talk": true
+     },
+     "you": {
+      "at": "r",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 PEE",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 5,
+    "set": "ocean",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "nervous",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "FRESH WATER = MORE STINGS",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 VINEGAR",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "ocean",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "proud",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "VINEGAR",
+      "color": "#3ddc84",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch",
+      "prop": "clipboard"
+     }
+    },
+    "stickers": [
+     {
+      "text": "CARD",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smile",
+      "pose": "sit",
+      "prop": "cup"
+     }
+    },
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "HOT",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-dog-charge-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "An Angry Dog Charges You: Run, Stare It Down, Or Freeze? Pick One 🐕",
+  "description": "A loose dog is sprinting at you, teeth out. Running and staring both make it worse.",
+  "tags": [
+   "dog attack",
+   "dogs",
+   "safety",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "run",
+   "stare",
+   "freeze",
+   "tree",
+   "ball"
+  ],
+  "lines": [
+   "An angry dog is sprinting at you. Run, stare it down, or freeze?",
+   "A dog can run more than twice as fast as you.",
+   "Your buddy turns and sprints.",
+   "Number three. Running turns you into something to chase.",
+   "Number two. Stare it down.",
+   "To a dog, a hard stare is a challenge.",
+   "It can start the fight.",
+   "Number one. Freeze like a tree.",
+   "Stand sideways, arms in, and look past it, not at it.",
+   "Most dogs sniff, lose interest and walk away.",
+   "If it knocks you down, curl into a ball and cover your neck.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "fx": [
+     "shake",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "RUN",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "nervous",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "FREEZE",
+      "color": "#3ddc84",
+      "w": 11
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "DOG = 2x YOUR SPEED",
+    "stickers": [
+     {
+      "text": "2x",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "city",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "alley",
+      "expr": "shocked",
+      "pose": "run"
+     }
+    },
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 RUN",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "STARE = CHALLENGE",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 BE A TREE",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "city",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crossed"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "SIDEWAYS",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "proud",
+      "pose": "crossed"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "BORED",
+      "color": "#3ddc84",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "top",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "lie"
+     }
+    },
+    "stickers": [
+     {
+      "text": "NECK",
+      "color": "#ff4a3a",
+      "w": 12
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-flooded-house-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Floodwater Filling Your House: Attic, Roof, Or Wade Out? Pick One 🏠",
+  "description": "The water keeps rising inside your home. The attic feels safest, and it has trapped people before.",
+  "tags": [
+   "flood",
+   "home",
+   "disaster",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "attic",
+   "roof",
+   "wade",
+   "six",
+   "axe"
+  ],
+  "lines": [
+   "Floodwater is pouring into your house. Climb into the attic, get onto the roof, or wade out?",
+   "Your buddy wants to wade out to the car.",
+   "Number three.",
+   "Six inches of moving water can knock you off your feet.",
+   "And floodwater can hide live wires and open drains.",
+   "Number two. The attic.",
+   "It feels safe, but if the water keeps rising, you're trapped.",
+   "People have drowned in their attics in big floods.",
+   "Number one. The roof, where rescuers can see you.",
+   "If the attic is the only way up, take something to cut a hole through the roof.",
+   "Wave something bright, and stay there.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "shocked",
+      "pose": "scared",
+      "sink": 0.3
+     }
+    },
+    "fx": [
+     "waterrise",
+     "rain",
+     "redalert"
+    ],
+    "stickers": [
+     {
+      "text": "ATTIC",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 10,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "idle",
+      "sink": 0.3
+     }
+    },
+    "fx": [
+     "waterrise"
+    ],
+    "stickers": [
+     {
+      "text": "ROOF",
+      "color": "#3ddc84",
+      "w": 13
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "door",
+      "expr": "nervous",
+      "pose": "walk",
+      "sink": 0.4
+     }
+    },
+    "fx": [
+     "waterrise"
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 WADE OUT",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "LIVE WIRES + DRAINS",
+    "fx": [
+     "lightning"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "room",
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "nervous",
+      "pose": "jump",
+      "lift": 1.5
+     }
+    },
+    "fx": [
+     "waterrise"
+    ],
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "crouch",
+      "lift": 1.5
+     }
+    },
+    "fx": [
+     "dark",
+     "waterrise"
+    ],
+    "stickers": [
+     {
+      "text": "TRAPPED",
+      "color": "#ff4a3a",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "ATTIC TRAPS",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 THE ROOF",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "city",
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "angry",
+      "pose": "hold",
+      "prop": "shovel",
+      "lift": 3
+     }
+    },
+    "fx": [
+     "rain"
+    ],
+    "stickers": [
+     {
+      "text": "CUT",
+      "color": "#ffd21f",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "drone",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "proud",
+      "pose": "arms_up",
+      "prop": "flare",
+      "lift": 3
+     }
+    },
+    "fx": [
+     "rain"
+    ],
+    "stickers": [
+     {
+      "text": "WAVE",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true,
+      "lift": 3
+     }
+    },
+    "fx": [
+     "rain"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-hydroplane-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Car Hydroplaning At 60: Brake Hard, Swerve, Or Ease Off? Pick One 🌧️",
+  "description": "Your tires lift onto the water and the steering goes light. Two of the three instincts send you into a spin.",
+  "tags": [
+   "hydroplaning",
+   "driving",
+   "rain",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "brake",
+   "swerve",
+   "ease",
+   "35",
+   "straight"
+  ],
+  "lines": [
+   "Your car starts hydroplaning at sixty. Brake hard, swerve, or ease off the gas?",
+   "It can start at just thirty-five miles an hour, as tires ride up on water.",
+   "Your buddy stomps the brake.",
+   "Number three. The wheels lock, and the car spins.",
+   "Number two. Swerve toward the shoulder.",
+   "When the tires grip again, a sharp turn throws you sideways.",
+   "Number one. Ease off the gas.",
+   "Hold the wheel steady and point it where you want to go.",
+   "Let the car slow until the tires bite the road again.",
+   "Most dangerous time?",
+   "The first ten minutes of rain, when oil makes the road slick.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "rain",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "BRAKE",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 9,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "worried",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "rain"
+    ],
+    "stickers": [
+     {
+      "text": "EASE",
+      "color": "#3ddc84",
+      "w": 12
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "FROM 35 MPH",
+    "stickers": [
+     {
+      "text": "35",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "city",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "car",
+      "expr": "shocked",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "rain",
+     "shake"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 BRAKE HARD",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c",
+      "to": "far_r"
+     }
+    ],
+    "fx": [
+     "rain"
+    ],
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "SHARP TURN = SPIN",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 EASE OFF",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "rain"
+    ],
+    "stickers": [
+     {
+      "text": "STEADY",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "rain",
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "GRIP",
+      "color": "#3ddc84",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "FIRST 10 MIN|OF RAIN",
+    "stickers": [
+     {
+      "text": "10 MIN",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 11,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "rain"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-fainting-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Someone Faints: Sit Them Up, Splash Water, Or Raise Their Legs? Pick One 😵",
+  "description": "Your buddy drops to the floor. The move that looks helpful can make them faint again.",
+  "tags": [
+   "fainting",
+   "first aid",
+   "health",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "sit",
+   "water",
+   "legs",
+   "flat",
+   "breathing"
+  ],
+  "lines": [
+   "Your buddy just fainted. Sit him up, splash water on his face, or raise his legs?",
+   "Fainting happens when too little blood reaches the brain.",
+   "Your friend pulls him up into a chair.",
+   "Number three. Sitting up keeps blood away from his head. He can faint again and fall.",
+   "Number two. Splash water on his face.",
+   "It doesn't hurt, but it doesn't fix anything.",
+   "Number one. Lay him flat and raise his legs about a foot.",
+   "Blood flows back toward the brain.",
+   "Check that he's breathing.",
+   "If he isn't, call nine one one and start CPR.",
+   "Most people wake up within a minute.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "wide",
+    "acts": {
+     "buddy": {
+      "at": "c",
+      "expr": "dizzy",
+      "pose": "fall"
+     },
+     "you": {
+      "at": "l",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "SIT",
+      "color": "#ffffff",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 13,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "LEGS",
+      "color": "#3ddc84",
+      "w": 14
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "LESS BLOOD TO BRAIN",
+    "stickers": [
+     {
+      "text": "BRAIN",
+      "color": "#ff4a3a",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "room",
+    "cam": "medium",
+    "on": "local",
+    "acts": {
+     "local": {
+      "at": "c",
+      "expr": "nervous",
+      "pose": "hold"
+     },
+     "buddy": {
+      "at": "table",
+      "expr": "dizzy",
+      "pose": "sit"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 SIT UP",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "nervous",
+      "pose": "hold",
+      "prop": "cup"
+     }
+    },
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "DOESN'T FIX IT",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 LEGS UP",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "room",
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "proud",
+      "pose": "crouch"
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "stickers": [
+     {
+      "text": "BLOOD",
+      "color": "#4ab8ff",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "stickers": [
+     {
+      "text": "BREATHING",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "stickers": [
+     {
+      "text": "CPR",
+      "color": "#ff4a3a",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "r",
+      "expr": "dizzy",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "1 MIN",
+      "color": "#3ddc84",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-stream-water-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Thirsty On A Hike: Drink The Stream, Filter It, Or Boil It? Pick One 💧",
+  "description": "Crystal-clear mountain water can still carry parasites. Which of the three actually makes it safe?",
+  "tags": [
+   "water",
+   "hiking",
+   "parasites",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "clear",
+   "filter",
+   "boil",
+   "minute",
+   "viruses"
+  ],
+  "lines": [
+   "You're out of water on a hike, and there's a stream. Drink it straight, filter it, or boil it?",
+   "Clear water can still carry parasites like giardia.",
+   "Your buddy drinks straight from the stream.",
+   "Number three. A week later, he has cramps that last for weeks.",
+   "Number two. Filter it.",
+   "Good hiking filters stop bacteria and parasites.",
+   "Most don't stop viruses.",
+   "Number one. Boil it.",
+   "A rolling boil for one minute kills all three.",
+   "High in the mountains, boil for three minutes.",
+   "No pot? Filter it, then treat it with purifying tablets.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "forest",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "STRAIGHT",
+      "color": "#ff4a3a",
+      "w": 15
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 16,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "BOIL",
+      "color": "#3ddc84",
+      "w": 18
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "GIARDIA",
+    "stickers": [
+     {
+      "text": "PARASITES",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "forest",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "creek",
+      "expr": "smile",
+      "pose": "crouch"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 DRINK IT",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "forest",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "suspicious",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "FILTERS MISS VIRUSES",
+    "stickers": [
+     {
+      "text": "VIRUSES",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 BOIL IT",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "clearing",
+      "expr": "proud",
+      "pose": "hold",
+      "prop": "cup"
+     }
+    },
+    "props": [
+     {
+      "name": "fire",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "1 MIN",
+      "color": "#ffd21f",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "mountain",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "cabin",
+      "expr": "suspicious",
+      "pose": "hold",
+      "prop": "cup"
+     }
+    },
+    "stickers": [
+     {
+      "text": "3 MIN",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "smile",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "TABLETS",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-winter-outage-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Power Out In A Freeze: Gas Oven, Generator, Or Layers? Pick One 🥶",
+  "description": "The heat is off and it's below freezing. Two of the three ways to stay warm can poison you in your sleep.",
+  "tags": [
+   "power outage",
+   "winter",
+   "carbon monoxide",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "oven",
+   "generator",
+   "garage",
+   "layers",
+   "room"
+  ],
+  "lines": [
+   "The power's out, and it's below freezing. Heat with the gas oven, run a generator, or pile on layers?",
+   "Every winter, outages kill people who never feel it coming.",
+   "Your buddy opens the gas oven and turns it on high.",
+   "Number three. Ovens aren't heaters.",
+   "They can fill the room with carbon monoxide.",
+   "Number two. Run a generator in the garage.",
+   "The fumes seep into the house, even with the garage door open.",
+   "Generators belong outside, at least twenty feet from the house.",
+   "Number one. Layers.",
+   "Hats, socks, blankets. Everyone in one small room, door shut.",
+   "Body heat warms a small room fast.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "worried",
+      "pose": "shiver"
+     }
+    },
+    "fx": [
+     "dark",
+     "cold",
+     "snow"
+    ],
+    "stickers": [
+     {
+      "text": "OVEN",
+      "color": "#ff4a3a",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 12,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "suspicious",
+      "pose": "shiver"
+     }
+    },
+    "fx": [
+     "dark",
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "LAYERS",
+      "color": "#3ddc84",
+      "w": 17
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "WINTER OUTAGES",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "room",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "table",
+      "expr": "smile",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "dark",
+     "heat"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 GAS OVEN",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 5,
+    "set": "city",
+    "cam": "wide",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "door",
+      "expr": "nervous",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "smoke",
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "FUMES GET IN",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "20 FT AWAY",
+    "stickers": [
+     {
+      "text": "20 FT",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 LAYERS",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "room",
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "smile",
+      "pose": "hug",
+      "prop": "backpack"
+     },
+     "buddy": {
+      "at": "couch",
+      "expr": "smile",
+      "pose": "hug"
+     }
+    },
+    "fx": [
+     "dark",
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "ONE ROOM",
+      "color": "#ffd21f",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "proud",
+      "pose": "sit"
+     }
+    },
+    "fx": [
+     "dark"
+    ],
+    "stickers": [
+     {
+      "text": "WARM",
+      "color": "#3ddc84",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "dark"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-recovery-position-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Buddy Out Cold But Breathing: Sit Up, On His Back, Or On His Side? Pick One 🛌",
+  "description": "He's unconscious but breathing. The position you leave him in decides whether his airway stays open.",
+  "tags": [
+   "unconscious",
+   "first aid",
+   "recovery position",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "back",
+   "side",
+   "tongue",
+   "airway",
+   "breathing"
+  ],
+  "lines": [
+   "Your buddy is out cold but breathing. Sit him up, lay him on his back, or roll him on his side?",
+   "An unconscious person can't protect their own airway.",
+   "Your friend props him up against the wall.",
+   "Number three. His head flops forward and pinches his airway.",
+   "Number two. Flat on his back.",
+   "His tongue can fall back and block his throat.",
+   "If he vomits, he can choke.",
+   "Number one. On his side.",
+   "Top knee bent, head tilted back, mouth pointing down.",
+   "That keeps his airway open and lets anything drain out.",
+   "Then call nine one one, and check his breathing every minute.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "wide",
+    "acts": {
+     "buddy": {
+      "at": "c",
+      "expr": "sleepy",
+      "pose": "lie"
+     },
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "crouch"
+     }
+    },
+    "stickers": [
+     {
+      "text": "SIT",
+      "color": "#ffffff",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 15,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "stickers": [
+     {
+      "text": "SIDE",
+      "color": "#3ddc84",
+      "w": 18
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "AIRWAY AT RISK",
+    "stickers": [
+     {
+      "text": "AIRWAY",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "room",
+    "cam": "medium",
+    "on": "local",
+    "acts": {
+     "local": {
+      "at": "c",
+      "expr": "nervous",
+      "pose": "hold"
+     },
+     "buddy": {
+      "at": "door",
+      "expr": "sleepy",
+      "pose": "sit"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 SITTING UP",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "room",
+    "cam": "top",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "c",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "TONGUE + VOMIT",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 ON HIS SIDE",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "room",
+    "cam": "two",
+    "on": "you",
+    "with": "buddy",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "proud",
+      "pose": "crouch"
+     },
+     "buddy": {
+      "at": "r",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "stickers": [
+     {
+      "text": "KNEE",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "stickers": [
+     {
+      "text": "OPEN",
+      "color": "#3ddc84",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "phone"
+     }
+    },
+    "stickers": [
+     {
+      "text": "911",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-overheating-engine-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Engine Overheating In Traffic: Open The Radiator, AC On, Or Heater On? Pick One 🌡️",
+  "description": "The temperature needle is in the red and steam is coming from the hood. The fix that works feels completely backwards.",
+  "tags": [
+   "car",
+   "overheating",
+   "driving",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "radiator",
+   "ac",
+   "heater",
+   "steam",
+   "cap"
+  ],
+  "lines": [
+   "Your engine is overheating. Open the radiator, blast the AC, or crank the heater?",
+   "The needle is in the red, and steam is coming from the hood.",
+   "Your buddy pulls over and reaches for the radiator cap.",
+   "Number three.",
+   "Boiling coolant under pressure sprays out and burns.",
+   "Number two. Blast the AC.",
+   "The AC makes the engine work harder and heat up more.",
+   "Number one. Heater on full, fan on high.",
+   "It pulls heat out of the engine and dumps it into the car.",
+   "You'll sweat, but it buys you time.",
+   "Pull over, shut it off, and wait thirty minutes before touching the cap.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "car",
+      "at": "c"
+     }
+    ],
+    "fx": [
+     "heat",
+     "smoke"
+    ],
+    "stickers": [
+     {
+      "text": "RADIATOR",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 11,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "worried",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "HEATER",
+      "color": "#3ddc84",
+      "w": 13
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "TEMP IN THE RED",
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "RED",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "city",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "car",
+      "expr": "nervous",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "smoke",
+     "heat"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 THE CAP",
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "fx": [
+     "heat"
+    ]
+   },
+   {
+    "line": 5,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "AC = MORE HEAT",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 HEATER ON FULL",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "worried",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "HEAT OUT",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "dizzy",
+      "pose": "hold"
+     }
+    },
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "SWEAT",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "WAIT 30 MIN",
+    "stickers": [
+     {
+      "text": "30 MIN",
+      "color": "#ffd21f",
+      "w": 12
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "city",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "car",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-wild-mushroom-pick-one",
+  "format": "choice",
+  "verdict": "survive",
+  "title": "Found Wild Mushrooms: Sniff Test, Cook Them, Or Skip Them? Pick One 🍄",
+  "description": "The deadliest mushroom on Earth smells fine, tastes fine, and survives cooking. Its symptoms take hours to show.",
+  "tags": [
+   "mushrooms",
+   "foraging",
+   "poison",
+   "pick one",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "smell",
+   "cook",
+   "skip",
+   "hours",
+   "liver"
+  ],
+  "lines": [
+   "You find wild mushrooms. Eat them if they smell fine, cook them, or skip them?",
+   "The death cap causes most mushroom deaths in the world.",
+   "Your buddy sniffs one and says it smells great.",
+   "Number three. Death caps smell and taste just fine.",
+   "Survivors say they were delicious.",
+   "Number two. Cook them first.",
+   "The death cap's poison survives boiling, frying and drying.",
+   "Number one. Skip them, unless an expert names them.",
+   "Symptoms can take six hours or more to start.",
+   "Then you feel better for a day while your liver fails.",
+   "If someone ate one, go to the hospital now, with a sample.",
+   "So, which one did you pick?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "forest",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "props": [
+     {
+      "name": "fish",
+      "at": "clearing",
+      "scale": 0.3
+     }
+    ],
+    "stickers": [
+     {
+      "text": "SMELL",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 0,
+    "w": 12,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "SKIP",
+      "color": "#3ddc84",
+      "w": 13
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "DEATH CAP = MOST DEATHS",
+    "stickers": [
+     {
+      "text": "DEATHS",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "forest",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "clearing",
+      "expr": "grin",
+      "pose": "crouch",
+      "talk": true
+     }
+    }
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "3 SNIFF TEST",
+    "stickers": [
+     {
+      "text": "#3",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 5,
+    "set": "forest",
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "clearing",
+      "expr": "smile",
+      "pose": "hold",
+      "prop": "pizza"
+     }
+    },
+    "fx": [
+     "heat"
+    ],
+    "stickers": [
+     {
+      "text": "#2",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "COOKING DOESN'T|DESTROY IT",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "1 SKIP THEM",
+    "stickers": [
+     {
+      "text": "#1",
+      "color": "#3ddc84",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "6+ HOURS",
+    "stickers": [
+     {
+      "text": "6 HRS",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "city",
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "table",
+      "expr": "smile",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "LIVER",
+      "color": "#ff4a3a",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "wide",
+    "on": "medic",
+    "acts": {
+     "medic": {
+      "at": "door",
+      "expr": "neutral",
+      "pose": "point"
+     }
+    },
+    "stickers": [
+     {
+      "text": "HOSPITAL",
+      "color": "#3ddc84",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-myth-nosebleed-head-back",
+  "format": "myth",
+  "verdict": "survive",
+  "title": "If Your Nose Is Bleeding, Don't Tilt Your Head Back 🩸",
+  "description": "Tilting your head back is what most of us were taught. It sends the blood down your throat instead.",
+  "tags": [
+   "nosebleed",
+   "first aid",
+   "health",
+   "survival myth",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "back",
+   "throat",
+   "forward",
+   "pinch",
+   "ten"
+  ],
+  "lines": [
+   "If your nose is bleeding, don't tilt your head back.",
+   "Your buddy leans back and looks at the ceiling.",
+   "The blood doesn't stop.",
+   "It just runs down his throat.",
+   "Swallowed blood can make you throw up.",
+   "Here's what works. Sit up and lean forward.",
+   "Pinch the soft part of your nose, just below the bone.",
+   "Breathe through your mouth.",
+   "Hold it for ten minutes straight. Don't keep peeking.",
+   "A cold pack on the bridge of the nose helps too.",
+   "If it won't stop after twenty minutes, get to a doctor.",
+   "So, which way did you always tilt your head?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "DON'T",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "couch",
+      "expr": "worried",
+      "pose": "sit"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "couch",
+      "expr": "dizzy",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "THROAT",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "couch",
+      "expr": "dizzy",
+      "pose": "sit"
+     }
+    }
+   },
+   {
+    "line": 4,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "SWALLOWED BLOOD|= VOMIT",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "room",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "proud",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "FORWARD",
+      "color": "#3ddc84",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "stickers": [
+     {
+      "text": "PINCH",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "sleepy",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "MOUTH",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "10 MINUTES",
+    "stickers": [
+     {
+      "text": "10 MIN",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "room",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "smile",
+      "pose": "hold",
+      "prop": "cup"
+     }
+    },
+    "fx": [
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "COLD",
+      "color": "#4ab8ff",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "city",
+    "cam": "wide",
+    "on": "medic",
+    "acts": {
+     "medic": {
+      "at": "door",
+      "expr": "neutral",
+      "pose": "point"
+     }
+    },
+    "stickers": [
+     {
+      "text": "20 MIN",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-myth-ice-on-burn",
+  "format": "myth",
+  "verdict": "survive",
+  "title": "If You Burn Your Hand, Don't Put Ice On It 🧊",
+  "description": "Ice feels like the obvious fix for a burn. It can damage the skin even more. So can butter.",
+  "tags": [
+   "burn",
+   "first aid",
+   "kitchen",
+   "survival myth",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "ice",
+   "butter",
+   "water",
+   "twenty",
+   "rings"
+  ],
+  "lines": [
+   "If you burn your hand, don't put ice on it.",
+   "Your buddy grabs a hot pan and drops it, then runs for the freezer.",
+   "Ice on a burn is so cold it can damage the skin even more.",
+   "And butter or oil traps the heat in.",
+   "Here's what works. Cool running water.",
+   "Not ice cold, just cool.",
+   "Keep it under for twenty full minutes.",
+   "That's longer than anyone does, and it's what limits the damage.",
+   "Take off rings before the skin swells.",
+   "Then cover it loosely with clean plastic wrap.",
+   "Big burn, or a burn on the face? Go to the hospital.",
+   "So, did you know it was twenty minutes?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "DON'T",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "table",
+      "expr": "shocked",
+      "pose": "arms_up"
+     }
+    },
+    "fx": [
+     "fire",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "OUCH",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "ICE = MORE DAMAGE",
+    "fx": [
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "BUTTER TRAPS HEAT",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "room",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "proud",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "WATER",
+      "color": "#4ab8ff",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "proud",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    }
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "20 MINUTES",
+    "stickers": [
+     {
+      "text": "20 MIN",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "suspicious",
+      "pose": "idle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "LONGER",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "stickers": [
+     {
+      "text": "RINGS",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "smile",
+      "pose": "hold",
+      "prop": "clipboard"
+     }
+    },
+    "stickers": [
+     {
+      "text": "WRAP",
+      "color": "#ffd21f",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "city",
+    "cam": "wide",
+    "on": "medic",
+    "acts": {
+     "medic": {
+      "at": "door",
+      "expr": "neutral",
+      "pose": "point"
+     }
+    },
+    "stickers": [
+     {
+      "text": "HOSPITAL",
+      "color": "#ff4a3a",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-myth-seizure-hold-down",
+  "format": "myth",
+  "verdict": "survive",
+  "title": "If Someone Has A Seizure, Don't Hold Them Down ⏱️",
+  "description": "Holding someone still and putting something in their mouth are both common instincts. Both cause injuries.",
+  "tags": [
+   "seizure",
+   "first aid",
+   "epilepsy",
+   "survival myth",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "hold",
+   "mouth",
+   "time",
+   "side",
+   "five"
+  ],
+  "lines": [
+   "If someone has a seizure, don't hold them down.",
+   "Your buddy pins his friend's arms to the floor.",
+   "You can't stop a seizure by force. Holding on can break bones.",
+   "And never put anything in their mouth.",
+   "They can't swallow their tongue.",
+   "Here's what works. Clear the space around them.",
+   "Put something soft under their head.",
+   "Time it from the start.",
+   "When the shaking stops, roll them onto their side.",
+   "Stay with them while they come back. They'll be confused.",
+   "If it lasts over five minutes, call nine one one.",
+   "So, would you have held them down?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "DON'T",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "crouch"
+     },
+     "local": {
+      "at": "couch",
+      "expr": "dizzy",
+      "pose": "lie"
+     }
+    },
+    "with": "local",
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "FORCE = BROKEN BONES",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "NOTHING IN THE MOUTH",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 5,
+    "set": "room",
+    "cam": "wide",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "proud",
+      "pose": "walk"
+     },
+     "local": {
+      "at": "couch",
+      "expr": "dizzy",
+      "pose": "lie"
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "CLEAR",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "suspicious",
+      "pose": "crouch",
+      "prop": "backpack"
+     }
+    },
+    "stickers": [
+     {
+      "text": "SOFT",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "worried",
+      "pose": "hold",
+      "prop": "clock"
+     }
+    },
+    "stickers": [
+     {
+      "text": "TIME",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "two",
+    "on": "you",
+    "with": "local",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "worried",
+      "pose": "crouch"
+     },
+     "local": {
+      "at": "couch",
+      "expr": "sleepy",
+      "pose": "lie"
+     }
+    },
+    "stickers": [
+     {
+      "text": "SIDE",
+      "color": "#3ddc84",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "couch",
+      "expr": "smile",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "STAY",
+      "color": "#ffd21f",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "5+ MIN = 911",
+    "stickers": [
+     {
+      "text": "5 MIN",
+      "color": "#ff4a3a",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-myth-tornado-windows",
+  "format": "myth",
+  "verdict": "survive",
+  "title": "If A Tornado Is Coming, Don't Open Your Windows 🌪️",
+  "description": "The old idea that open windows stop a house exploding is a myth. Every second you spend on it is a second in the worst room.",
+  "tags": [
+   "tornado",
+   "storm",
+   "home safety",
+   "survival myth",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "windows",
+   "pressure",
+   "basement",
+   "helmet",
+   "seconds"
+  ],
+  "lines": [
+   "If a tornado is coming, don't open your windows.",
+   "Your buddy runs from room to room opening every one.",
+   "The idea was that it stops the house exploding from pressure.",
+   "Houses don't explode.",
+   "Wind and flying debris tear them apart.",
+   "And he's standing next to glass when it hits.",
+   "Here's what works. Get to the lowest floor.",
+   "A basement, or a small room in the middle with no windows.",
+   "Get under something sturdy, and cover your head and neck.",
+   "Wear a helmet or shoes if you can grab them.",
+   "Warnings often come only minutes before it hits.",
+   "So, would you have opened the windows?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "DON'T",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "window",
+      "expr": "nervous",
+      "pose": "run"
+     }
+    },
+    "fx": [
+     "wind"
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "PRESSURE MYTH",
+    "stickers": [
+     {
+      "text": "MYTH",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "city",
+    "cam": "wide",
+    "props": [
+     {
+      "name": "tornado",
+      "at": "far_r"
+     }
+    ],
+    "fx": [
+     "wind",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "DEBRIS",
+      "color": "#ff4a3a",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "close",
+    "fx": [
+     "wind",
+     "shake"
+    ]
+   },
+   {
+    "line": 5,
+    "set": "room",
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "window",
+      "expr": "shocked",
+      "pose": "scared"
+     }
+    },
+    "fx": [
+     "wind",
+     "shake",
+     "flash"
+    ],
+    "stickers": [
+     {
+      "text": "GLASS",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "low",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "door",
+      "expr": "angry",
+      "pose": "run"
+     }
+    },
+    "fx": [
+     "wind"
+    ],
+    "stickers": [
+     {
+      "text": "LOWEST",
+      "color": "#3ddc84",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "BASEMENT OR|INNER ROOM",
+    "stickers": [
+     {
+      "text": "NO WINDOWS",
+      "color": "#ffd21f",
+      "w": 10
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "room",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "worried",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "wind",
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "COVER",
+      "color": "#ffd21f",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "suspicious",
+      "pose": "hold",
+      "prop": "backpack"
+     }
+    },
+    "stickers": [
+     {
+      "text": "HELMET",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "MINUTES OF WARNING",
+    "stickers": [
+     {
+      "text": "MINUTES",
+      "color": "#ff4a3a",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-myth-eat-snow",
+  "format": "myth",
+  "verdict": "survive",
+  "title": "If You're Stranded In The Snow, Don't Eat It ❄️",
+  "description": "You're surrounded by water, and you're dehydrated. Eating snow cools your body from the inside.",
+  "tags": [
+   "snow",
+   "winter survival",
+   "dehydration",
+   "survival myth",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "eat",
+   "cold",
+   "melt",
+   "bottle",
+   "dehydrated"
+  ],
+  "lines": [
+   "If you're stranded in the snow, don't eat it.",
+   "You're thirsty, and there's water everywhere.",
+   "Your buddy scoops up a handful and eats it.",
+   "Your body has to burn heat to melt it inside you.",
+   "That drops your core temperature when you can least afford it.",
+   "And snow is mostly air.",
+   "It takes a lot of it to make a little water.",
+   "Here's what works. Melt it first.",
+   "Over a fire, or in a bottle inside your coat, against your body.",
+   "Keep drinking.",
+   "Cold air dries you out faster than you think.",
+   "So, would you have eaten the snow?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "mountain",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "snow",
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "DON'T",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "sleepy",
+      "pose": "idle"
+     }
+    },
+    "fx": [
+     "snow"
+    ],
+    "stickers": [
+     {
+      "text": "THIRSTY",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "rock",
+      "expr": "grin",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "snow"
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "MELTING COSTS HEAT",
+    "stickers": [
+     {
+      "text": "HEAT",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "mountain",
+    "cam": "close",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "rock",
+      "expr": "worried",
+      "pose": "shiver"
+     }
+    },
+    "fx": [
+     "snow",
+     "cold"
+    ],
+    "stickers": [
+     {
+      "text": "CORE",
+      "color": "#4ab8ff",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    },
+    "board": "SNOW = MOSTLY AIR",
+    "stickers": [
+     {
+      "text": "AIR",
+      "color": "#ffffff",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "suspicious",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 7,
+    "set": "mountain",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "cabin",
+      "expr": "proud",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "fx": [
+     "snow"
+    ],
+    "stickers": [
+     {
+      "text": "MELT",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "cabin",
+      "expr": "smile",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "props": [
+     {
+      "name": "fire",
+      "at": "r"
+     }
+    ],
+    "fx": [
+     "snow"
+    ],
+    "stickers": [
+     {
+      "text": "COAT",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "COLD AIR DRIES YOU",
+    "stickers": [
+     {
+      "text": "DRINK",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    }
+   },
+   {
+    "line": 11,
+    "set": "mountain",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "cabin",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "fx": [
+     "snow"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fsd-myth-burn-off-tick",
+  "format": "myth",
+  "verdict": "survive",
+  "title": "If A Tick Bites You, Don't Burn It Off 🔥",
+  "description": "A hot match, nail polish or petroleum jelly are all old tricks. They can make the tick release more of what's inside it.",
+  "tags": [
+   "ticks",
+   "lyme disease",
+   "first aid",
+   "survival myth",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "burn",
+   "match",
+   "tweezers",
+   "straight",
+   "36"
+  ],
+  "lines": [
+   "If a tick bites you, don't burn it off.",
+   "Your buddy lights a match and holds it near the tick.",
+   "Heat, nail polish or jelly can make it release more of its gut.",
+   "And Lyme disease germs come from its gut.",
+   "Here's what works. Fine-tipped tweezers.",
+   "Grab the tick as close to your skin as you can.",
+   "Pull straight up, slowly. Don't twist or crush it.",
+   "Then wash the bite with soap and water.",
+   "Good news: Lyme usually takes a day of feeding to spread.",
+   "So check your skin every night after a hike.",
+   "Fever or a spreading rash later? See a doctor.",
+   "So, would you have burned it?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "DON'T",
+      "color": "#ff4a3a",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "l",
+      "expr": "grin",
+      "pose": "hold",
+      "prop": "match"
+     }
+    },
+    "fx": [
+     "fire"
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "HEAT POLISH JELLY",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "LYME = GUT GERMS",
+    "stickers": [
+     {
+      "text": "LYME",
+      "color": "#ff4a3a",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "proud",
+      "pose": "hold"
+     }
+    },
+    "stickers": [
+     {
+      "text": "TWEEZERS",
+      "color": "#ffd21f",
+      "w": 4
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "crouch"
+     }
+    },
+    "stickers": [
+     {
+      "text": "CLOSE",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "angry",
+      "pose": "crouch"
+     }
+    },
+    "fx": [
+     "slowpush"
+    ],
+    "stickers": [
+     {
+      "text": "STRAIGHT UP",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "creek",
+      "expr": "smile",
+      "pose": "crouch"
+     }
+    },
+    "stickers": [
+     {
+      "text": "WASH",
+      "color": "#4ab8ff",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "A DAY+ TO SPREAD",
+    "stickers": [
+     {
+      "text": "1 DAY",
+      "color": "#3ddc84",
+      "w": 6
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "room",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "bed",
+      "expr": "suspicious",
+      "pose": "sit"
+     }
+    },
+    "stickers": [
+     {
+      "text": "CHECK",
+      "color": "#ffd21f",
+      "w": 1
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "wide",
+    "on": "medic",
+    "acts": {
+     "medic": {
+      "at": "door",
+      "expr": "neutral",
+      "pose": "point"
+     }
+    },
+    "stickers": [
+     {
+      "text": "DOCTOR",
+      "color": "#ff4a3a",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "forest",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fsd-myth-rub-chemical-eye",
+  "format": "myth",
+  "verdict": "survive",
+  "title": "If Something Splashes In Your Eye, Don't Rub It 👁️",
+  "description": "Bleach, cleaner, or anything else in your eye: rubbing grinds it in. Water, and a lot of it, is the fix.",
+  "tags": [
+   "eye injury",
+   "chemicals",
+   "first aid",
+   "survival myth",
+   "would you survive",
+   "survival",
+   "animation"
+  ],
+  "keys": [
+   "rub",
+   "flush",
+   "fifteen",
+   "contacts",
+   "bleach"
+  ],
+  "lines": [
+   "If a chemical splashes in your eye, don't rub it.",
+   "Your buddy gets cleaner in his eye and rubs it hard with his fist.",
+   "Rubbing grinds the chemical deeper and can scratch the eye.",
+   "Here's what works.",
+   "Get to water, fast.",
+   "Hold your eye open under a gentle stream of cool water.",
+   "Keep flushing for at least fifteen minutes.",
+   "That feels like forever. Do it anyway.",
+   "Take out contact lenses while you rinse.",
+   "Then go to the hospital, and bring the bottle.",
+   "Drain cleaner and bleach-type cleaners can be even worse than acid.",
+   "So, would you have rubbed it?"
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "suspicious",
+      "pose": "point",
+      "talk": true
+     }
+    },
+    "stickers": [
+     {
+      "text": "DON'T",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "medium",
+    "on": "buddy",
+    "acts": {
+     "buddy": {
+      "at": "table",
+      "expr": "shocked",
+      "pose": "fist"
+     }
+    },
+    "fx": [
+     "shake"
+    ],
+    "stickers": [
+     {
+      "text": "RUB",
+      "color": "#ff4a3a",
+      "w": 9
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "angry",
+      "pose": "point"
+     }
+    },
+    "board": "RUBBING = DEEPER",
+    "stickers": [
+     {
+      "text": "✗",
+      "color": "#ff4a3a",
+      "w": 0
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "set": "room",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "angry",
+      "pose": "run"
+     }
+    },
+    "stickers": [
+     {
+      "text": "WATER",
+      "color": "#4ab8ff",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "angry",
+      "pose": "run"
+     }
+    }
+   },
+   {
+    "line": 5,
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "worried",
+      "pose": "crouch",
+      "prop": "bottle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "OPEN",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "smug",
+      "pose": "point"
+     }
+    },
+    "board": "15+ MINUTES",
+    "stickers": [
+     {
+      "text": "15 MIN",
+      "color": "#ffd21f",
+      "w": 5
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "dizzy",
+      "pose": "crouch"
+     }
+    },
+    "stickers": [
+     {
+      "text": "KEEP GOING",
+      "color": "#ffd21f",
+      "w": 3
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "table",
+      "expr": "suspicious",
+      "pose": "hold"
+     }
+    },
+    "stickers": [
+     {
+      "text": "CONTACTS",
+      "color": "#ffd21f",
+      "w": 2
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "set": "city",
+    "cam": "wide",
+    "on": "medic",
+    "acts": {
+     "medic": {
+      "at": "door",
+      "expr": "neutral",
+      "pose": "hold",
+      "prop": "bottle"
+     }
+    },
+    "stickers": [
+     {
+      "text": "BOTTLE",
+      "color": "#ffd21f",
+      "w": 8
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "set": "studio",
+    "cam": "medium",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "l",
+      "expr": "worried",
+      "pose": "point"
+     }
+    },
+    "board": "ALKALI > ACID",
+    "stickers": [
+     {
+      "text": "WORSE",
+      "color": "#ff4a3a",
+      "w": 7
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "set": "room",
+    "cam": "close",
+    "on": "you",
+    "acts": {
+     "you": {
+      "at": "c",
+      "expr": "smug",
+      "pose": "point",
+      "talk": true
+     }
+    }
+   }
+  ]
  }
 ]

@@ -46,7 +46,8 @@
   "fsa-myth-blizzard-walk",
   "fsa-low-head-dam",
   "fsb-rockfall-pick-one",
-  "fsa-freedive-blackout"
+  "fsa-freedive-blackout",
+  "fsa-myth-river-stand"
  ],
  "subjects": [
   "mariana-trench",
@@ -616,7 +617,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 47,
+ "cycle_i": 48,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -664,6 +665,7 @@
   "If You're Stuck In A Blizzard, Don't Walk For Help ❄️",
   "Would You Survive The Drowning Machine? 🌊",
   "Rocks Falling: Run, Duck, Or Hug The Wall? Pick One 🪨",
-  "Would You Survive Shallow Water Blackout? 🫧"
+  "Would You Survive Shallow Water Blackout? 🫧",
+  "If A River Sweeps You Away, Don't Stand Up 🏞️"
  ]
 }

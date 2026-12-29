@@ -47,7 +47,8 @@
   "fsa-low-head-dam",
   "fsb-rockfall-pick-one",
   "fsa-freedive-blackout",
-  "fsa-myth-river-stand"
+  "fsa-myth-river-stand",
+  "fsb-desert-stranded-1"
  ],
  "subjects": [
   "mariana-trench",
@@ -617,7 +618,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 48,
+ "cycle_i": 49,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -666,6 +667,7 @@
   "Would You Survive The Drowning Machine? 🌊",
   "Rocks Falling: Run, Duck, Or Hug The Wall? Pick One 🪨",
   "Would You Survive Shallow Water Blackout? 🫧",
-  "If A River Sweeps You Away, Don't Stand Up 🏞️"
+  "If A River Sweeps You Away, Don't Stand Up 🏞️",
+  "Would You Survive Being Stranded In The Desert? (Part 1) 🌵"
  ]
 }

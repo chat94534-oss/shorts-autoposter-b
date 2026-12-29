@@ -49,7 +49,8 @@
   "fsa-freedive-blackout",
   "fsa-myth-river-stand",
   "fsb-desert-stranded-1",
-  "fsb-river-crossing-pick-one"
+  "fsb-river-crossing-pick-one",
+  "fsb-desert-stranded-2"
  ],
  "subjects": [
   "mariana-trench",
@@ -619,7 +620,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 50,
+ "cycle_i": 51,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -670,6 +671,7 @@
   "Would You Survive Shallow Water Blackout? 🫧",
   "If A River Sweeps You Away, Don't Stand Up 🏞️",
   "Would You Survive Being Stranded In The Desert? (Part 1) 🌵",
-  "Crossing A Mountain River: Rope, Log, Or Wade? Pick One 🏞️"
+  "Crossing A Mountain River: Rope, Log, Or Wade? Pick One 🏞️",
+  "Would You Survive Being Stranded In The Desert? (Part 2) 🐍"
  ]
 }

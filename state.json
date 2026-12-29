@@ -51,7 +51,8 @@
   "fsb-desert-stranded-1",
   "fsb-river-crossing-pick-one",
   "fsb-desert-stranded-2",
-  "fsb-myth-dust-storm-hazards"
+  "fsb-myth-dust-storm-hazards",
+  "fsb-desert-stranded-3"
  ],
  "subjects": [
   "mariana-trench",
@@ -621,7 +622,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 52,
+ "cycle_i": 53,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -674,6 +675,7 @@
   "Would You Survive Being Stranded In The Desert? (Part 1) 🌵",
   "Crossing A Mountain River: Rope, Log, Or Wade? Pick One 🏞️",
   "Would You Survive Being Stranded In The Desert? (Part 2) 🐍",
-  "If A Dust Storm Hits, Don't Turn On Your Hazards 🏜️"
+  "If A Dust Storm Hits, Don't Turn On Your Hazards 🏜️",
+  "Would You Survive Being Stranded In The Desert? (Part 3) 🌊"
  ]
 }

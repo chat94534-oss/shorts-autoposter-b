@@ -57,7 +57,8 @@
   "fsb-hippo-canoe",
   "fsb-myth-cactus-water",
   "fsb-moose-charge",
-  "fsb-bear-food-pick-one"
+  "fsb-bear-food-pick-one",
+  "fsb-heat-stroke"
  ],
  "subjects": [
   "mariana-trench",
@@ -627,7 +628,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 58,
+ "cycle_i": 59,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -686,6 +687,7 @@
   "A Hippo Charges Your Canoe. Would You Survive? 🦛",
   "If You're Dying Of Thirst, Don't Drink Cactus Water 🌵",
   "A Moose Is Charging You. You Have 5 Seconds 🫎",
-  "Camping With Bears: Tent, Car, Or 100 Yards Away? Pick One 🐻"
+  "Camping With Bears: Tent, Car, Or 100 Yards Away? Pick One 🐻",
+  "Your Buddy Stops Sweating In The Desert. Would You Survive? 🥵"
  ]
 }

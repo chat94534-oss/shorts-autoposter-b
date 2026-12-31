@@ -58,7 +58,8 @@
   "fsb-myth-cactus-water",
   "fsb-moose-charge",
   "fsb-bear-food-pick-one",
-  "fsb-heat-stroke"
+  "fsb-heat-stroke",
+  "fsb-myth-altitude-sickness"
  ],
  "subjects": [
   "mariana-trench",
@@ -628,7 +629,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 59,
+ "cycle_i": 60,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -688,6 +689,7 @@
   "If You're Dying Of Thirst, Don't Drink Cactus Water 🌵",
   "A Moose Is Charging You. You Have 5 Seconds 🫎",
   "Camping With Bears: Tent, Car, Or 100 Yards Away? Pick One 🐻",
-  "Your Buddy Stops Sweating In The Desert. Would You Survive? 🥵"
+  "Your Buddy Stops Sweating In The Desert. Would You Survive? 🥵",
+  "If You Get Altitude Sickness, Don't Just Push On ⛰️"
  ]
 }

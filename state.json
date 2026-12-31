@@ -61,7 +61,8 @@
   "fsb-heat-stroke",
   "fsb-myth-altitude-sickness",
   "fsb-crevasse-fall",
-  "fsc-train-tracks-pick-one"
+  "fsc-train-tracks-pick-one",
+  "fsb-broken-leg-phone"
  ],
  "subjects": [
   "mariana-trench",
@@ -631,7 +632,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 62,
+ "cycle_i": 63,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -694,6 +695,7 @@
   "Your Buddy Stops Sweating In The Desert. Would You Survive? 🥵",
   "If You Get Altitude Sickness, Don't Just Push On ⛰️",
   "Your Buddy Falls Into A Crevasse. Would You Survive? 🧊",
-  "Car Stuck On Train Tracks: Stay, Run Away, Or Run Toward It? Pick One 🚆"
+  "Car Stuck On Train Tracks: Stay, Run Away, Or Run Toward It? Pick One 🚆",
+  "You Break Your Leg On A Mountain. Phone At 5% 📱"
  ]
 }

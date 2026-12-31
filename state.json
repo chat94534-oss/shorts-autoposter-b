@@ -60,7 +60,8 @@
   "fsb-bear-food-pick-one",
   "fsb-heat-stroke",
   "fsb-myth-altitude-sickness",
-  "fsb-crevasse-fall"
+  "fsb-crevasse-fall",
+  "fsc-train-tracks-pick-one"
  ],
  "subjects": [
   "mariana-trench",
@@ -630,7 +631,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 61,
+ "cycle_i": 62,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -692,6 +693,7 @@
   "Camping With Bears: Tent, Car, Or 100 Yards Away? Pick One 🐻",
   "Your Buddy Stops Sweating In The Desert. Would You Survive? 🥵",
   "If You Get Altitude Sickness, Don't Just Push On ⛰️",
-  "Your Buddy Falls Into A Crevasse. Would You Survive? 🧊"
+  "Your Buddy Falls Into A Crevasse. Would You Survive? 🧊",
+  "Car Stuck On Train Tracks: Stay, Run Away, Or Run Toward It? Pick One 🚆"
  ]
 }

@@ -62,7 +62,8 @@
   "fsb-myth-altitude-sickness",
   "fsb-crevasse-fall",
   "fsc-train-tracks-pick-one",
-  "fsb-broken-leg-phone"
+  "fsb-broken-leg-phone",
+  "fsb-myth-baby-moose"
  ],
  "subjects": [
   "mariana-trench",
@@ -632,7 +633,7 @@
   "meteor-airburst-window",
   "apollo-13-co2-scrubber"
  ],
- "cycle_i": 63,
+ "cycle_i": 64,
  "titles": [
   "Would You Survive A Rip Current? 🌊",
   "Grizzly Or Black Bear: Which One Do You Play Dead For? 🐻",
@@ -696,6 +697,7 @@
   "If You Get Altitude Sickness, Don't Just Push On ⛰️",
   "Your Buddy Falls Into A Crevasse. Would You Survive? 🧊",
   "Car Stuck On Train Tracks: Stay, Run Away, Or Run Toward It? Pick One 🚆",
-  "You Break Your Leg On A Mountain. Phone At 5% 📱"
+  "You Break Your Leg On A Mountain. Phone At 5% 📱",
+  "If You Find A Baby Moose Alone, Don't Rescue It 🫎"
  ]
 }
